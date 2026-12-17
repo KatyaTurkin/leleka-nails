@@ -192,6 +192,25 @@ html{scroll-padding-top:92px}
 .to-top{position:fixed;right:var(--gutter);bottom:var(--gutter);z-index:50;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(248,246,242,.9);border:1px solid #D8CEC4;color:var(--blue-mid);box-shadow:0 2px 10px rgba(56,63,70,.08);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
 .to-top.is-visible{opacity:1;transform:none;pointer-events:auto}
 
+/* ---------- плаваюча пігулка «Обрано» (лише мобільна) ---------- */
+.sel-pill{display:none}
+@media (max-width:900px){
+  .sel-pill{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;align-items:center;gap:10px;
+    padding:10px 16px 10px 10px;border-radius:999px;background:var(--ink);color:var(--milk);box-shadow:0 6px 24px rgba(56,63,70,.28);
+    opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+  .sel-pill.is-on{opacity:1;transform:none;pointer-events:auto}
+  .sel-pill-n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--milk);color:var(--ink);font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center}
+  .sel-pill-t{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sel-pill-a{flex:0 0 auto}
+  .sel-pill.bump .sel-pill-n{animation:pillbump .4s ease}
+  .has-pill .to-top{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .to-top{transition:opacity .3s ease,transform .3s ease,bottom .3s ease}
+  .sel-strip.flash{animation:stripflash 1.2s ease}
+}
+@keyframes pillbump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes stripflash{0%,100%{box-shadow:0 0 0 0 rgba(143,166,182,0)}30%{box-shadow:0 0 0 6px rgba(143,166,182,.55)}}
+@media (prefers-reduced-motion:reduce){.sel-pill,.sel-pill.bump .sel-pill-n,.sel-strip.flash{animation:none;transition:none}}
+
 /* ---------- панель запису (заглушка) ---------- */
 .panel{margin:0 0 0 auto;padding:0;border:0;width:min(440px,100%);height:100%;max-height:none;background:var(--milk);color:var(--ink);box-shadow:-8px 0 40px rgba(56,63,70,.16)}
 .panel::backdrop{background:rgba(56,63,70,.45)}
@@ -558,6 +577,12 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
 </footer>
 
 <!-- BACK TO TOP -->
+<a class="sel-pill" href="#services" data-pill aria-hidden="true" tabindex="-1">
+<span class="sel-pill-n" data-pill-n>0</span>
+<span class="sel-pill-t" data-pill-t></span>
+<svg class="sel-pill-a" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+</a>
+
 <a class="to-top" href="#top" aria-label="Нагору" aria-hidden="true" tabindex="-1" data-top>
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V6"/><path d="M6.5 11.5L12 6l5.5 5.5"/></svg>
 </a>
@@ -632,6 +657,7 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
     strip.hidden = names.length === 0;
     stripList.textContent = names.join(' + ');
     if (typeof freezeLeaves === 'function' && leafLayer) freezeLeaves();
+    if (typeof renderPill === 'function' && typeof pill !== 'undefined' && pill) renderPill(names);
   }
 
   // Гілочки на фоні прив'язані до висоти секції. Смуга «Ви обрали» її збільшує,
@@ -644,6 +670,36 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
   }
   window.addEventListener('resize', freezeLeaves);
   window.addEventListener('load', freezeLeaves);
+
+  // плаваюча пігулка «Обрано» (на мобільній): видно, що вибір спрацював, і де його дивитись
+  var pill = $('[data-pill]'), pillN = $('[data-pill-n]'), pillT = $('[data-pill-t]');
+  var svcInView = false, stripInView = false, lastCount = 0;
+  function renderPill(names) {
+    pillN.textContent = names.length;
+    pillT.textContent = names.length ? 'Обрано: ' + names[0] + (names.length > 1 ? ' + ще ' + (names.length - 1) : '') : '';
+    if (names.length && names.length !== lastCount) {
+      pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
+    }
+    lastCount = names.length;
+    togglePill(names.length);
+  }
+  function togglePill(count) {
+    var on = (count === undefined ? chosenNames().length : count) > 0 && svcInView && !stripInView;
+    pill.classList.toggle('is-on', on);
+    pill.setAttribute('aria-hidden', on ? 'false' : 'true');
+    pill.tabIndex = on ? 0 : -1;
+    root.classList.toggle('has-pill', on);
+  }
+  var root = document.documentElement;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { svcInView = en[0].isIntersecting; togglePill(); }).observe(svcSection);
+    new IntersectionObserver(function (en) { stripInView = en[0].isIntersecting; togglePill(); }, { threshold: 0.3 }).observe(strip);
+  } else { svcInView = true; }
+  pill.addEventListener('click', function (e) {
+    e.preventDefault();
+    strip.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    strip.classList.remove('flash'); void strip.offsetWidth; strip.classList.add('flash');
+  });
 
   cards.forEach(function (c) {
     $('.svc-btn', c).addEventListener('click', function () {
