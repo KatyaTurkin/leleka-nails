@@ -690,9 +690,25 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
      ШАПКА: завжди зверху; при скролі отримує фон
      ===================================================== */
   var head = $('.hero-head');
-  var inApp = document.documentElement.classList.contains('in-app');
+  var root = document.documentElement;
+  var inApp = root.classList.contains('in-app');
+  function goInApp() { inApp = true; root.classList.add('in-app'); head.classList.remove('is-stuck'); }
   function stick() { if (!inApp) head.classList.toggle('is-stuck', window.scrollY > 8); }
-  window.addEventListener('scroll', stick, { passive: true });
+  // Страховка для вбудованих браузерів, які не впізнані за назвою: якщо після зупинки скролу
+  // шапка стоїть не біля верху екрана, липкість вимикаємо.
+  var settle;
+  function verify() {
+    clearTimeout(settle);
+    settle = setTimeout(function () {
+      if (inApp) return;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY < 150 || window.scrollY > max - 80) return;
+      var t = head.getBoundingClientRect().top;
+      if (t > 8 || t < -8) goInApp();
+    }, 250);
+  }
+  if (window.Telegram || window.TelegramWebviewProxy) goInApp();
+  window.addEventListener('scroll', function () { stick(); verify(); }, { passive: true });
   stick();
 
   /* =====================================================
