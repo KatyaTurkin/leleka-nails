@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Лелека Нейлс — манікюр, педикюр, нарощення у Луцьку</title>
-<meta name="claude:search" content="Односторінковий сайт манікюрного салону Лелека Нейлс: вибір послуг, два майстри з портфоліо робіт, кнопка онлайн-запису. Світлий піщано-молочний стиль із синіми акцентами та гілочками. Схожий на лендінг б'юті-студії.">
 <meta name="description" content="Манікюрний салон у Луцьку (Набережна 4, River Park): манікюр, педикюр, нарощення, дизайни. Двоє майстрів, безпечні матеріали, онлайн-запис.">
 <meta name="theme-color" content="#F8F6F2">
 <meta property="og:type" content="website">
@@ -34,7 +33,7 @@
   --blue-mid:#587384; --blue:#8FA6B6; --blue-light:#DCE5EA; --blue-pale:#E4EBEF;
   --sand:#E9E2DA; --sand-dark:#C7B9AE; --sand-line:#E4DCD2; --hero-bg:#ECE6DE; --card:#FCFAF7;
   --line:#8C9AA5; --line-2:#7F919D; --accent-light:#C9D9E2; --cta-text:#E8EEF1; --strip-label:#C7D5DD;
-  --pad:clamp(20px,4vw,56px); --gutter:clamp(16px,2vw,24px);
+  --head-h:104px; --pad:clamp(20px,4vw,56px); --gutter:clamp(16px,2vw,24px);
   --font-head:'Forum','Jost Fill',Georgia,serif;
   --font-body:'Jost','Jost Fill',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
@@ -70,7 +69,6 @@ img,svg{display:block;max-width:100%}
 .btn--head{min-height:48px;padding:0 30px;font-size:15px}
 .btn--hero{min-height:56px;padding:0 36px;font-size:16px}
 .btn--outline{min-height:56px;padding:0 32px;font-size:16px;font-weight:400;border:1px solid var(--ink);color:var(--ink);background:transparent}
-.btn--master{align-self:flex-start;min-height:50px;padding:0 30px;font-size:15px}
 .btn--cta{min-height:62px;padding:0 48px;font-size:18px;margin-top:12px}
 
 /* ---------- листя (спільне) ---------- */
@@ -81,7 +79,14 @@ img,svg{display:block;max-width:100%}
 .hero{position:relative;overflow:hidden;margin:0 var(--gutter);border-radius:40px;background:var(--hero-bg);min-height:800px;display:flex;flex-direction:column}
 .hero-img{position:absolute;right:2%;top:0;height:100%;width:auto;max-width:72%;object-fit:contain;object-position:right center;mix-blend-mode:multiply;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 38%,#000 90%,transparent 100%)}
-.hero-head{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;padding:28px clamp(24px,3.5vw,48px)}
+/* шапка завжди на екрані: зверху прозора поверх hero, при скролі — молочна з розмиттям */
+html{scroll-padding-top:92px}
+.hero{padding-top:var(--head-h)}
+.hero-head{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:nowrap;
+  padding:28px calc(var(--gutter) + clamp(24px,3.5vw,48px));background:transparent;border-bottom:1px solid transparent;
+  transition:padding .3s ease,background-color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.hero-head.is-stuck{padding-top:14px;padding-bottom:14px;background:rgba(248,246,242,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--sand-line);box-shadow:0 4px 24px rgba(56,63,70,.06)}
+@supports not (backdrop-filter:blur(1px)){.hero-head.is-stuck{background:var(--milk)}}
 .brand{display:inline-flex;align-items:center;gap:14px}
 .brand span{font-size:16px;letter-spacing:.3em;font-weight:500;white-space:nowrap}
 .nav{display:flex;gap:36px;flex-wrap:wrap;font-size:15px}
@@ -149,6 +154,17 @@ img,svg{display:block;max-width:100%}
 .tile img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .ph{display:flex;align-items:flex-end;justify-content:center;width:100%;aspect-ratio:4/5;padding-bottom:16px;border-radius:22px;background:var(--milk);font-size:11px;letter-spacing:.2em;color:var(--ink-3)}
 .pf-tile:nth-child(even) .ph{background:rgba(248,246,242,.6)}
+
+/* індикатор-крапки: лише там, де гортають пальцем (планшет і мобільна) */
+.pf-dots{display:none}
+@media (max-width:1279px){
+  .pf-arrows,.pf-count{display:none}
+  .pf-dots{display:flex;justify-content:center;gap:6px;margin-top:-4px}
+  .pf-dot{width:6px;height:6px;border-radius:999px;background:var(--sand-dark);opacity:.55;transition:width .25s ease,opacity .25s ease}
+  .master--2 .pf-dot{background:#9FB2BD}
+  .pf-dot.is-on{width:20px;opacity:1}
+  .pf-track{overscroll-behavior-x:contain}
+}
 
 /* ---------- CTA ---------- */
 .cta-sec{padding:0 var(--gutter) 24px}
@@ -255,7 +271,10 @@ body:has(dialog[open]){overflow:hidden}
 @media (max-width:900px){
   .m-hide{display:none!important}
   .hero{min-height:700px;border-radius:0;margin:0}
-  .hero-head{padding:20px 20px 0;flex-wrap:nowrap}
+  :root{--head-h:62px}
+  html{scroll-padding-top:70px}
+  .hero-head{padding:20px 20px 0}
+  .hero-head.is-stuck{padding:12px 20px}
   .hero-head .btn--head{min-height:42px;padding:0 22px;font-size:14px}
   .brand{gap:10px;min-width:0}
   .brand span{font-size:13px;letter-spacing:.2em}
@@ -283,7 +302,6 @@ body:has(dialog[open]){overflow:hidden}
   .master{padding:28px 24px;gap:28px}
   .master-photo{flex:0 0 auto;width:min(250px,100%)}
   .foot{margin:0;border-radius:0}
-  .pf-arrows{display:none}
   .lb-nav{width:44px;height:44px}
   .lb-stage{gap:10px}
   .lb-img{max-width:calc(100vw - 120px)}
@@ -457,7 +475,6 @@ body:has(dialog[open]){overflow:hidden}
 <h3 id="master-1" data-master-name="m1">[Ім'я майстра 1]</h3>
 <p class="master-about">[Кілька слів про майстра: досвід, підхід, що любить робити найбільше.]</p>
 <ul class="chips"><li class="chip">[Спеціалізація]</li><li class="chip">[Спеціалізація]</li></ul>
-<a class="btn btn-dark btn--master" href="#booking" data-booking data-master="m1">Записатися</a>
 </div>
 <div class="pf" data-pf>
 <div class="pf-head"><div class="pf-title"><span class="eyebrow">РОБОТИ МАЙСТРА</span><span class="pf-count" aria-live="polite" data-count>1–3 з 6</span></div>
@@ -479,7 +496,6 @@ body:has(dialog[open]){overflow:hidden}
 <h3 id="master-2" data-master-name="m2">[Ім'я майстра 2]</h3>
 <p class="master-about">[Кілька слів про майстра: досвід, підхід, що любить робити найбільше.]</p>
 <ul class="chips"><li class="chip">[Спеціалізація]</li><li class="chip">[Спеціалізація]</li></ul>
-<a class="btn btn-dark btn--master" href="#booking" data-booking data-master="m2">Записатися</a>
 </div>
 <div class="pf" data-pf>
 <div class="pf-head"><div class="pf-title"><span class="eyebrow">РОБОТИ МАЙСТРА</span><span class="pf-count" aria-live="polite" data-count>1–3 з 6</span></div>
@@ -660,6 +676,14 @@ body:has(dialog[open]){overflow:hidden}
   });
 
   /* =====================================================
+     ШАПКА: завжди зверху; при скролі отримує фон
+     ===================================================== */
+  var head = $('.hero-head');
+  function stick() { head.classList.toggle('is-stuck', window.scrollY > 8); }
+  window.addEventListener('scroll', stick, { passive: true });
+  stick();
+
+  /* =====================================================
      КНОПКА «НАГОРУ»: з'являється, коли hero прокручено
      ===================================================== */
   var toTop = $('[data-top]');
@@ -715,12 +739,22 @@ body:has(dialog[open]){overflow:hidden}
       var gap = parseFloat(getComputedStyle(track).columnGap) || 14;
       return t.getBoundingClientRect().width + gap;
     }
+    // крапки + підказка-«поштовх» для сенсорних екранів (де стрілок немає)
+    var dotsBox = document.createElement('div');
+    dotsBox.className = 'pf-dots'; dotsBox.setAttribute('aria-hidden', 'true');
+    tiles.forEach(function () { var d = document.createElement('span'); d.className = 'pf-dot'; dotsBox.appendChild(d); });
+    pf.appendChild(dotsBox);
+    var dots = dotsBox.children;
+
     function update() {
       var s = step();
       var first = Math.round(track.scrollLeft / s);
       var vis = Math.max(1, Math.floor((track.clientWidth + 14) / s));
       var last = Math.min(tiles.length, first + vis);
       label.textContent = (first + 1) + '–' + last + ' з ' + tiles.length;
+      var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      var cur = atEnd ? tiles.length - 1 : first;
+      for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('is-on', k === cur);
       prev.disabled = track.scrollLeft <= 1;
       next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
     }
@@ -736,6 +770,24 @@ body:has(dialog[open]){overflow:hidden}
       tile.addEventListener('click', function () { openLb(tiles, i, pi + 1); });
     });
     update();
+
+    // один раз, коли карусель з'являється на екрані: легкий «поштовх», щоб було видно, що гортається
+    var touchLayout = window.matchMedia('(max-width:1279px)');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        if (!touchLayout.matches || calm.matches || track.scrollLeft > 0) return;
+        track.style.scrollSnapType = 'none';
+        track.scrollTo({ left: 56, behavior: 'smooth' });
+        setTimeout(function () {
+          track.scrollTo({ left: 0, behavior: 'smooth' });
+          setTimeout(function () { track.style.scrollSnapType = ''; }, 600);
+        }, 700);
+      }, { threshold: 0.7 });
+      io.observe(track);
+    }
   });
 
   lb.addEventListener('click', function (e) {
