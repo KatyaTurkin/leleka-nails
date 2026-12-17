@@ -72,6 +72,7 @@ img,svg{display:block;max-width:100%}
 .btn--cta{min-height:62px;padding:0 48px;font-size:18px;margin-top:12px}
 
 /* ---------- листя (спільне) ---------- */
+.leaf-layer{position:absolute;left:0;right:0;top:0;height:var(--svc-h,100%);pointer-events:none}
 .lf{position:absolute;pointer-events:none;overflow:visible;fill:currentColor;z-index:0}
 .lf--blue{color:var(--blue)} .lf--sand{color:var(--sand-dark)} .lf--light{color:var(--blue-light)}
 
@@ -107,15 +108,15 @@ html{scroll-padding-top:92px}
 /* ---------- ПОСЛУГИ ---------- */
 .services{position:relative;overflow:hidden}
 .services-inner{position:relative;z-index:1;padding-top:64px;padding-bottom:120px}
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:20px}
+.svc-grid{overflow-anchor:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:20px}
 .svc{display:flex;flex-direction:column;gap:18px;padding:32px;border-radius:32px;border:1px solid var(--sand-line);background:var(--card);transition:background .2s ease,border-color .2s ease}
 .svc.is-on{background:var(--blue-pale);border-color:var(--blue)}
 .svc-num{font-size:28px;line-height:1;color:var(--ink-3)}
 .svc-title{font-size:30px;line-height:1.05}
 .svc-desc{flex:1;font-size:16px;line-height:1.6;color:var(--ink-3)}
-.svc-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--sand-line)}
-.svc-price{font-size:26px;white-space:nowrap}
-.svc-btn{min-height:46px;min-width:120px;padding:0 24px;border-radius:999px;font-size:15px;border:1px solid var(--line);background:transparent;color:var(--blue-mid);transition:background .2s ease,color .2s ease,border-color .2s ease}
+.svc-foot{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:nowrap;padding-top:20px;border-top:1px solid var(--sand-line)}
+.svc-price{font-size:26px;min-width:0}
+.svc-btn{flex:0 0 auto;width:136px;min-height:46px;padding:0;white-space:nowrap;border-radius:999px;font-size:15px;border:1px solid var(--line);background:transparent;color:var(--blue-mid);transition:background .2s ease,color .2s ease,border-color .2s ease}
 .svc.is-on .svc-btn{background:var(--blue-mid);border-color:var(--blue-mid);color:var(--milk)}
 .sel-strip{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:24px 28px 24px 36px;border-radius:999px;background:var(--ink);color:var(--milk)}
 .sel-text{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -305,7 +306,8 @@ body:has(dialog[open]){overflow:hidden}
   .master-photo{flex:0 0 auto;width:min(250px,100%)}
   .foot{margin:0;border-radius:0}
   .lb-nav{display:none}
-  .lb-img{max-width:calc(100vw - 40px);touch-action:pan-y}
+  .lb[open]{padding:76px 20px 24px}
+  .lb-img{width:min(calc(100vw - 40px),calc(68vh * .8));height:auto;max-width:none;touch-action:pan-y}
 }
 
 @media (min-width:901px) and (max-width:1279px){
@@ -395,7 +397,7 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
 
 <!-- SERVICES -->
 <section id="services" class="services" aria-labelledby="services-title">
-<svg class="lf lf--blue l-sv1 keep-a" viewBox="-10 -50 175 110" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
+<div class="leaf-layer" aria-hidden="true"><svg class="lf lf--blue l-sv1 keep-a" viewBox="-10 -50 175 110" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
 <svg class="lf lf--sand l-sv2 keep-b" viewBox="-10 -50 175 110" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
 <svg class="lf lf--blue l-sv3 lf-hide" viewBox="-10 -50 175 110" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
 <svg class="lf lf--sand l-sv4 keep-c" viewBox="-10 -50 175 110" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
@@ -412,7 +414,7 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
 <svg class="lf lf--blue lf-x lx7" viewBox="-10 -50 175 110" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
 <svg class="lf lf--sand lf-x lx8" viewBox="-10 -50 175 110" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
 <svg class="lf lf--blue lf-x lx9" viewBox="-10 -50 175 110" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
-<svg class="lf lf--sand lf-x lx10" viewBox="-10 -50 175 110" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
+<svg class="lf lf--sand lf-x lx10" viewBox="-10 -50 175 110" aria-hidden="true" focusable="false"><use href="#sprig"/></svg></div>
 <div class="wrap services-inner">
 <div class="sec-head" style="max-width:720px">
 <div class="eyebrow">ПОСЛУГИ</div>
@@ -629,7 +631,19 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
     var names = chosenNames();
     strip.hidden = names.length === 0;
     stripList.textContent = names.join(' + ');
+    if (typeof freezeLeaves === 'function' && leafLayer) freezeLeaves();
   }
+
+  // Гілочки на фоні прив'язані до висоти секції. Смуга «Ви обрали» її збільшує,
+  // тому фіксуємо висоту шару з гілочками «без смуги» — і вони більше не стрибають.
+  var svcSection = $('#services'), leafLayer = $('.leaf-layer', svcSection);
+  function freezeLeaves() {
+    var extra = 0;
+    if (!strip.hidden) extra = strip.offsetHeight + (parseFloat(getComputedStyle(strip).marginTop) || 0);
+    leafLayer.style.setProperty('--svc-h', (svcSection.offsetHeight - extra) + 'px');
+  }
+  window.addEventListener('resize', freezeLeaves);
+  window.addEventListener('load', freezeLeaves);
 
   cards.forEach(function (c) {
     $('.svc-btn', c).addEventListener('click', function () {
