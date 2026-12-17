@@ -206,12 +206,13 @@ html{scroll-padding-top:92px}
   .sel-pill.is-on{opacity:1;transform:none;pointer-events:auto}
   .sel-pill-n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--milk);color:var(--ink);font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center}
   .sel-pill-t{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sel-pill-a{flex:0 0 auto}
+  .sel-pill-a{flex:0 0 auto;transition:transform .25s ease}
+  .sel-pill.up .sel-pill-a{transform:rotate(180deg)}
   .sel-pill.bump .sel-pill-n{animation:pillbump .4s ease}
   /* iPhone: нижня панель Safari лежить поверх сторінки — піднімаємо пігулку й кнопку «нагору» над нею */
-  .ios .sel-pill{bottom:80px}
-  .ios .to-top{bottom:80px}
-  .ios.has-pill .to-top{bottom:146px}
+  .ios .sel-pill{bottom:36px}
+  .ios .to-top{bottom:36px}
+  .ios.has-pill .to-top{bottom:102px}
   .has-pill .to-top{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   .to-top{transition:opacity .3s ease,transform .3s ease,bottom .3s ease}
   .sel-strip.flash{animation:stripflash 1.2s ease}
@@ -705,15 +706,21 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
   }
   // Пігулка видна, поки є обрані послуги і блок «Ви обрали» не на екрані; рахуємо за положенням на екрані
   // (а не через IntersectionObserver — на iOS він запізнюється під час інерційного скролу).
-  function pillZone() {
-    if (strip.hidden) return false;
+  // Пігулка ховається лише коли блок «Ви обрали» ПОВНІСТЮ на екрані (під шапкою і над низом).
+  // Інакше вона вже тут і стрілкою показує, де блок: вниз — він нижче, вгору — ми його проскочили.
+  var HEAD_H = 70;
+  function pillState() {
+    if (strip.hidden) return { show: false, up: false };
     var vh = window.innerHeight, s = strip.getBoundingClientRect();
-    var vis = Math.min(s.bottom, vh) - Math.max(s.top, 0);
-    return !(s.height > 0 && vis >= s.height * 0.3);   // блок «Ви обрали» на екрані — пігулка не потрібна
+    var vis = Math.min(s.bottom, vh) - Math.max(s.top, HEAD_H);
+    var full = s.height > 0 && vis >= s.height * 0.9;
+    return { show: !full, up: (s.top + s.bottom) / 2 < vh / 2 };
   }
   function togglePill(count) {
-    var on = (count === undefined ? chosenNames().length : count) > 0 && pillZone();
+    var st = pillState();
+    var on = (count === undefined ? chosenNames().length : count) > 0 && st.show;
     pill.classList.toggle('is-on', on);
+    pill.classList.toggle('up', st.up);
     pill.setAttribute('aria-hidden', on ? 'false' : 'true');
     pillGo.tabIndex = on ? 0 : -1; pillX.tabIndex = on ? 0 : -1;
     root.classList.toggle('has-pill', on);
