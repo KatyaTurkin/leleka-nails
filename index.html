@@ -1278,6 +1278,12 @@ if(q?q[1]==='scroll':(app&&!ig))h.classList.add('in-app');})();
     var t = e.target.closest('[data-booking]');
     if (!t) return;
     e.preventDefault();
+    // iPhone/iPad: форма з обраними послугами всередині вікна зависає (перевірено у Safari та Telegram),
+    // тому з вибором відкриваємо її окремою сторінкою; без вибору — як раніше, у вікні збоку
+    if (root.classList.contains('ios') && bookingUrl() !== CONFIG.BOOKING_URL) {
+      window.location.href = bookingUrl();
+      return;
+    }
     openBooking({ services: chosenNames(), master: t.dataset.master || 'any' });
   });
 
