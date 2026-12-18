@@ -120,14 +120,15 @@ html{scroll-padding-top:92px}
 .svc-price{font-size:26px;min-width:0}
 .svc-btn{flex:0 0 auto;width:136px;min-height:46px;padding:0;white-space:nowrap;border-radius:999px;font-size:15px;border:1px solid var(--line);background:transparent;color:var(--blue-mid);transition:background .2s ease,color .2s ease,border-color .2s ease}
 .svc.is-on .svc-btn{background:var(--blue-mid);border-color:var(--blue-mid);color:var(--milk)}
-.sel-strip{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:24px 28px 24px 36px;border-radius:999px;background:var(--ink);color:var(--milk)}
-.sel-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sel-strip{margin-top:28px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:24px 28px 24px 36px;border-radius:999px;background:var(--ink);color:var(--milk)}
+.sel-text{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 0}
 .sel-label{font-size:12px;letter-spacing:.24em;font-weight:500;color:var(--strip-label)}
-.sel-list{font-size:26px;line-height:1.2}
+.sel-list{font-size:26px;line-height:1.2;min-height:2.4em}
 .sel-strip{position:relative}
 .sel-x{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(248,246,242,.35);background:transparent;color:var(--milk);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s ease}
 .sel-x:hover{background:rgba(248,246,242,.14)}
-.sel-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border-radius:999px;background:var(--milk);color:var(--ink);font-size:16px;font-weight:500;white-space:nowrap}
+@media (min-width:901px) and (max-width:1279px){.sel-list{font-size:21px}}
+.sel-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border-radius:999px;background:var(--milk);color:var(--ink);font-size:16px;font-weight:500;white-space:nowrap}
 
 /* ---------- МАЙСТРИ ---------- */
 .masters{padding-bottom:120px}
@@ -332,6 +333,7 @@ body:has(dialog[open]){overflow:hidden}
   .trust-list{grid-template-columns:repeat(2,1fr);gap:32px 16px}
   .trust-item:last-child{grid-column:1/-1}
   .sel-strip{border-radius:28px;padding:22px 20px;flex-direction:column;align-items:stretch}
+  .sel-list{min-height:0}
   .sel-strip .sel-x{position:absolute;top:14px;right:14px;width:40px;height:40px}
   .sel-strip .sel-text{padding-right:48px}
   .sel-btn{width:100%}
@@ -741,7 +743,9 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
   window.addEventListener('load', schedulePill);
   pillGo.addEventListener('click', function (e) {
     e.preventDefault();
-    strip.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // не scrollIntoView: він заодно зсуває вбік секцію, де гілочки виступають за край
+    var r = strip.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - window.innerHeight / 2, behavior: 'smooth' });
     strip.classList.remove('flash'); void strip.offsetWidth; strip.classList.add('flash');
   });
 
