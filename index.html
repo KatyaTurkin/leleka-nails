@@ -265,14 +265,14 @@ html{scroll-padding-top:92px}
   .ios .to-top{bottom:6px}
   .ios.has-pill .to-top{bottom:72px}
   .has-pill .to-top{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-  /* вбудовані браузери на iPhone (Instagram, Telegram…): нижньої панелі Safari немає, а вікно закруглене й має «смужку» дому — відступ знизу більший */
-  .ios.in-app .sel-pill{bottom:calc(max(env(safe-area-inset-bottom,0px),24px) + 14px)}
-  .ios.in-app .to-top{bottom:calc(max(env(safe-area-inset-bottom,0px),24px) + 14px)}
-  .ios.in-app.has-pill .to-top{bottom:calc(max(env(safe-area-inset-bottom,0px),24px) + 14px + 62px)}
+  /* вбудовані браузери на iPhone (Instagram, Telegram…): нижньої панелі Safari немає, тож відступ від краю помірний — не липне до закруглення, але й не висить високо */
+  .ios.in-app .sel-pill{bottom:20px}
+  .ios.in-app .to-top{bottom:20px}
+  .ios.in-app.has-pill .to-top{bottom:80px}
 }
 /* планшет і десктоп: той самий темний стиль, але компактна й по центру внизу */
 @media (min-width:901px){
-  .sel-pill{left:50%;bottom:28px;width:max-content;max-width:min(460px,calc(100vw - 200px));border-radius:999px;
+  .sel-pill{left:50%;bottom:16px;width:max-content;max-width:min(460px,calc(100vw - 200px));border-radius:999px;
     background:var(--ink);color:var(--milk);box-shadow:0 6px 24px rgba(56,63,70,.28);transform:translate(-50%,16px)}
   .sel-pill.is-on{transform:translate(-50%,0)}
   .sel-pill-go{padding:10px 14px 10px 10px}
