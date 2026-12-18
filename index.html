@@ -95,6 +95,8 @@ html{scroll-padding-top:92px}
 .brand{display:inline-flex;align-items:center;gap:14px}
 .brand span{font-size:16px;letter-spacing:.3em;font-weight:500;white-space:nowrap}
 .nav{display:flex;gap:36px;flex-wrap:wrap;font-size:15px}
+.head-cta{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.burger,.mnav{display:none}
 .hero-content{position:relative;z-index:2;flex:1;display:flex;align-items:center;padding:24px clamp(24px,5vw,80px) 96px}
 .hero-col{max-width:560px;display:flex;flex-direction:column;gap:28px}
 .hero h1{font-size:clamp(40px,4.8vw,68px);line-height:1.08}
@@ -365,6 +367,20 @@ body:has(dialog[open]){overflow:hidden}
   .hero-head.is-stuck{padding:12px 20px}
   .hero-head .btn--head{min-height:42px;padding:0 22px;font-size:14px}
   .brand{gap:10px;min-width:0}
+  /* меню-бургер (мобільна й планшет) */
+  .burger{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;width:42px;height:42px;padding:0;border-radius:50%;
+    border:1px solid rgba(56,63,70,.28);background:rgba(248,246,242,.55);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s}
+  .burger span{display:block;width:16px;height:1.5px;border-radius:2px;background:currentColor;transition:transform .25s ease}
+  .burger[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:var(--milk)}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(3.25px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){transform:translateY(-3.25px) rotate(-45deg)}
+  .mnav{display:flex;flex-direction:column;position:absolute;left:12px;right:12px;top:calc(100% + 8px);padding:8px 8px;border-radius:28px;
+    background:var(--milk);border:1px solid var(--sand-line);box-shadow:0 18px 48px rgba(56,63,70,.18);
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease,visibility 0s .22s}
+  .mnav.is-open{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .22s ease}
+  .mnav a{display:block;padding:16px 20px;font-family:var(--font-head);font-size:26px;line-height:1.1;border-bottom:1px solid var(--sand-line)}
+  .mnav a:last-child{border-bottom:0}
+  .mnav a:active{color:var(--blue-mid)}
   .brand span{font-size:13px;letter-spacing:.2em}
   .hero-content{align-items:flex-start;padding:28px 24px 44px}
   .hero-col{gap:18px}
@@ -404,6 +420,14 @@ body:has(dialog[open]){overflow:hidden}
   .lb-nav{display:none}
   .lb[open]{padding:76px 20px 24px}
   .lb-img{width:min(calc(100vw - 40px),calc(68vh * .8));height:auto;max-width:none;touch-action:pan-y}
+}
+
+/* вузькі телефони: шапка має вміститись разом із кнопкою й бургером */
+@media (max-width:420px){
+  .brand{gap:8px}
+  .brand span{font-size:12px;letter-spacing:.14em}
+  .hero-head .btn--head{padding:0 16px;font-size:13px}
+  .head-cta{gap:6px}
 }
 
 @media (min-width:901px) and (max-width:1279px){
@@ -457,7 +481,13 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
 <nav class="nav m-hide" aria-label="Основна навігація">
 <a href="#services">Послуги</a><a href="#masters">Майстри</a><a href="#info">Правила</a><a href="#booking">Запис</a><a href="#contacts">Контакти</a>
 </nav>
+<div class="head-cta">
 <a class="btn btn-dark btn--head" href="#booking" data-booking><span class="bl-def">Записатися</span><span class="bl-sel bl-full">Записатися на обране</span><span class="bl-sel bl-short">Записатися · <b data-chosen-n>0</b></span></a>
+<button type="button" class="burger" data-burger aria-expanded="false" aria-controls="mnav" aria-label="Відкрити меню"><span></span><span></span></button>
+</div>
+<nav id="mnav" class="mnav" data-mnav aria-label="Меню сайту">
+<a href="#services">Послуги</a><a href="#masters">Майстри</a><a href="#info">Правила</a><a href="#booking">Запис</a><a href="#contacts">Контакти</a>
+</nav>
 </header>
 </div>
 
@@ -937,6 +967,25 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
   if (window.Telegram || window.TelegramWebviewProxy) goInApp();
   window.addEventListener('scroll', function () { stick(); verify(); }, { passive: true });
   stick();
+
+  /* =====================================================
+     МЕНЮ-БУРГЕР (мобільна й планшет)
+     ===================================================== */
+  var burger = $('[data-burger]'), mnav = $('[data-mnav]');
+  function setMenu(open) {
+    mnav.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+  }
+  burger.addEventListener('click', function (e) { e.stopPropagation(); setMenu(!mnav.classList.contains('is-open')); });
+  mnav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', function (e) {
+    if (mnav.classList.contains('is-open') && !e.target.closest('[data-mnav]')) setMenu(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && mnav.classList.contains('is-open')) { setMenu(false); burger.focus(); }
+  });
+  window.addEventListener('resize', function () { if (window.innerWidth > 900) setMenu(false); });
 
   /* =====================================================
      КНОПКА «НАГОРУ»: з'являється, коли hero прокручено
