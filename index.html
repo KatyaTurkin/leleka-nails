@@ -1524,18 +1524,32 @@ if(q?q[1]==='scroll':(app&&!ig))h.classList.add('in-app');})();
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saver = navigator.connection && navigator.connection.saveData;
   if (calm || saver || /[?&]novid/.test(location.search)) return;
-  var started = false;
+  var started = false, tries = 0;
+  v.muted = true; v.defaultMuted = true; v.playsInline = true;
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
   v.addEventListener('playing', function () { hero.classList.add('vid-on'); });
   v.addEventListener('timeupdate', function () {
     if (v.duration && v.duration - v.currentTime < 0.5) hero.classList.remove('vid-on');
   });
   v.addEventListener('ended', function () { hero.classList.remove('vid-on'); });
   v.addEventListener('error', function () { hero.classList.remove('vid-on'); });
-  var start = function () {
-    if (started) return; started = true;
-    setTimeout(function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); }, 700);
+  // iOS ignores preload and never fires canplay before play() is called, so we call play() ourselves.
+  // If the browser refuses (low-power mode, in-app browsers), try once more on the first tap.
+  var tryPlay = function () {
+    if (started) return;
+    var p;
+    try { p = v.play(); } catch (e) { p = null; }
+    if (p && p.then) {
+      p.then(function () { started = true; }, function () {
+        if (tries++ === 0) {
+          var again = function () { document.removeEventListener('touchend', again, true); document.removeEventListener('click', again, true); tryPlay(); };
+          document.addEventListener('touchend', again, true); document.addEventListener('click', again, true);
+        }
+      });
+    } else { started = true; }
   };
-  if (v.readyState >= 3) start(); else v.addEventListener('canplay', start, { once: true });
+  var go = function () { setTimeout(tryPlay, 600); };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
 })();
 
 </script>
