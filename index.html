@@ -260,7 +260,9 @@ html{scroll-padding-top:92px}
 .sel-pill{position:fixed;z-index:55;display:flex;align-items:center;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
 .sel-pill.is-on{opacity:1;transform:none;pointer-events:auto}
 .sel-pill:not(.is-on){visibility:hidden;transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
-.sel-pill-go{flex:1;min-width:0;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.sel-pill-go{flex:1;min-width:0;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;border-radius:999px;-webkit-tap-highlight-color:transparent}
+.sel-pill-go:focus,.sel-pill-x:focus{outline:none}
+.sel-pill-go:focus-visible,.sel-pill-x:focus-visible{outline:2px solid var(--milk);outline-offset:-3px}
 .sel-pill-x{flex:0 0 auto;border-radius:50%;background:transparent;color:inherit;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .sel-pill-n{flex:0 0 auto;border-radius:50%;font-weight:500;display:flex;align-items:center;justify-content:center}
 .sel-pill-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1271,7 +1273,11 @@ if(q?q[1]==='scroll':(app&&!ig))h.classList.add('in-app');})();
       panel.setAttribute('open', '');
     }
   }
-  panel.addEventListener('close', function () { document.documentElement.classList.remove('panel-lock'); });
+  panel.addEventListener('close', function () {
+    document.documentElement.classList.remove('panel-lock');
+    // браузер повертає фокус на кнопку, що відкрила вікно, і на iPhone вона виглядає виділеною рамкою: знімаємо фокус
+    setTimeout(function () { var a = document.activeElement; if (a && a !== document.body && a.blur) a.blur(); }, 0);
+  });
   window.openBooking = openBooking; // для зручності підключення віджета
 
   document.addEventListener('click', function (e) {
