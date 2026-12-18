@@ -825,15 +825,16 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
   }
   // Пігулка видна, поки є обрані послуги і блок «Ви обрали» не на екрані; рахуємо за положенням на екрані
   // (а не через IntersectionObserver — на iOS він запізнюється під час інерційного скролу).
-  // Пігулка ховається лише коли блок «Ви обрали» ПОВНІСТЮ на екрані (під шапкою і над низом).
+  // Пігулка ховається, щойно блок «Ви обрали» з'являється на екрані (див. pillState).
   // Інакше вона вже тут і стрілкою показує, де блок: вниз — він нижче, вгору — ми його проскочили.
   var HEAD_H = 70;
   function pillState() {
     if (strip.hidden) return { show: false, up: false };
     var vh = window.innerHeight, s = strip.getBoundingClientRect();
-    var vis = Math.min(s.bottom, vh) - Math.max(s.top, HEAD_H);
-    var full = s.height > 0 && vis >= s.height * 0.9;
-    return { show: !full, up: (s.top + s.bottom) / 2 < vh / 2 };
+    // Пігулка ховається, щойно блок «Ви обрали» починає виїжджати знизу (щоб не перекривати його),
+    // і повертається, коли блок майже зник за шапкою вгорі.
+    var inView = s.top < vh + 10 && s.bottom > HEAD_H + 30;
+    return { show: !inView, up: (s.top + s.bottom) / 2 < vh / 2 };
   }
   function togglePill(count) {
     var st = pillState();
