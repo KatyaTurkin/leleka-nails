@@ -146,15 +146,6 @@ html{scroll-padding-top:92px}
 .svc-btn{flex:0 0 auto;width:136px;min-height:46px;padding:0;white-space:nowrap;border-radius:999px;font-size:15px;border:1px solid var(--blue-mid);background:transparent;color:var(--blue-mid);transition:background .2s ease,color .2s ease,border-color .2s ease}
 .svc.is-on .svc-foot{border-top-color:rgba(248,246,242,.28)}
 .svc.is-on .svc-btn{background:var(--milk);border-color:var(--milk);color:var(--blue-mid)}
-.sel-strip{margin-top:28px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:24px 28px 24px 36px;border-radius:999px;background:var(--ink);color:var(--milk)}
-.sel-text{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 0}
-.sel-label{font-size:12px;letter-spacing:.24em;font-weight:500;color:var(--strip-label)}
-.sel-list{font-size:26px;line-height:1.2;min-height:2.4em}
-.sel-strip{position:relative}
-.sel-x{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(248,246,242,.35);background:transparent;color:var(--milk);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s ease}
-.sel-x:hover{background:rgba(248,246,242,.14)}
-@media (min-width:901px) and (max-width:1279px){.sel-list{font-size:21px}}
-.sel-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border-radius:999px;background:var(--milk);color:var(--ink);font-size:16px;font-weight:500;white-space:nowrap}
 
 /* ---------- МАЙСТРИ ---------- */
 .masters{padding-bottom:120px}
@@ -254,16 +245,13 @@ html{scroll-padding-top:92px}
 .sel-pill-x{flex:0 0 auto;border-radius:50%;background:transparent;color:inherit;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .sel-pill-n{flex:0 0 auto;border-radius:50%;font-weight:500;display:flex;align-items:center;justify-content:center}
 .sel-pill-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sel-pill-a{flex:0 0 auto;transition:transform .25s ease}
-.sel-pill.up .sel-pill-a{transform:rotate(180deg)}
 .sel-pill.bump .sel-pill-n{animation:pillbump .4s ease}
-.sel-strip.flash{animation:stripflash 1.2s ease}
 .to-top{transition:opacity .3s ease,transform .3s ease,bottom .3s ease}
 
 /* мобільна: на всю ширину, темна */
 @media (max-width:900px){
   .sel-pill{left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));border-radius:999px;background:var(--ink);color:var(--milk);box-shadow:0 6px 24px rgba(56,63,70,.28)}
-  .sel-pill-go{padding:10px 4px 10px 10px}
+  .sel-pill-go{padding:10px 14px 10px 10px}
   .sel-pill-x{width:40px;height:40px;margin:0 8px 0 2px;border:1px solid rgba(248,246,242,.35)}
   .sel-pill-n{width:28px;height:28px;background:var(--milk);color:var(--ink);font-size:14px}
   .sel-pill-t{font-size:15px}
@@ -278,15 +266,14 @@ html{scroll-padding-top:92px}
   .sel-pill{left:50%;bottom:28px;width:max-content;max-width:min(460px,calc(100vw - 200px));border-radius:999px;
     background:var(--ink);color:var(--milk);box-shadow:0 6px 24px rgba(56,63,70,.28);transform:translate(-50%,16px)}
   .sel-pill.is-on{transform:translate(-50%,0)}
-  .sel-pill-go{padding:10px 4px 10px 10px}
+  .sel-pill-go{padding:10px 14px 10px 10px}
   .sel-pill-x{width:40px;height:40px;margin:0 8px 0 2px;border:1px solid rgba(248,246,242,.35);transition:background .2s,color .2s}
   .sel-pill-x:hover{background:var(--milk);color:var(--ink)}
   .sel-pill-n{width:28px;height:28px;background:var(--milk);color:var(--ink);font-size:14px}
   .sel-pill-t{font-size:15px}
 }
 @keyframes pillbump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
-@keyframes stripflash{0%,100%{box-shadow:0 0 0 0 rgba(143,166,182,0)}30%{box-shadow:0 0 0 6px rgba(143,166,182,.55)}}
-@media (prefers-reduced-motion:reduce){.sel-pill,.sel-pill.bump .sel-pill-n,.sel-strip.flash{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.sel-pill,.sel-pill.bump .sel-pill-n{animation:none;transition:none}}
 
 /* ---------- панель запису (заглушка) ---------- */
 .panel{margin:0 0 0 auto;padding:0;border:0;width:min(440px,100%);height:100%;max-height:none;background:var(--milk);color:var(--ink);box-shadow:-8px 0 40px rgba(56,63,70,.16)}
@@ -399,7 +386,7 @@ body:has(dialog[open]){overflow:hidden}
     opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease,visibility 0s .22s}
   .mnav.is-open{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .22s ease}
   .mnav a{display:block;padding:16px 20px;font-family:var(--font-head);font-size:26px;line-height:1.1;border-bottom:1px solid var(--sand-line)}
-  .mnav a:last-child{border-bottom:0}
+  .mnav a:last-of-type{border-bottom:0}
   .mnav a:active{color:var(--blue-mid)}
   .brand span{font-size:13px;letter-spacing:.2em}
   .hero-content{align-items:flex-start;padding:28px 24px 44px}
@@ -426,14 +413,9 @@ body:has(dialog[open]){overflow:hidden}
   .trust-item svg{flex:0 0 auto;margin-top:2px}
   .trust-t{font-size:22px;margin-bottom:6px}
   .trust-p{margin:0;max-width:none}
-  .sel-strip{border-radius:28px;padding:22px 20px;flex-direction:column;align-items:stretch}
   .info{padding:8px 0 64px}
   .info-cards{grid-template-columns:1fr;gap:14px}
   .info-card{padding:24px}
-  .sel-list{min-height:0}
-  .sel-strip .sel-x{position:absolute;top:14px;right:14px;width:40px;height:40px}
-  .sel-strip .sel-text{padding-right:48px}
-  .sel-btn{width:100%}
   .master{padding:28px 24px;gap:28px}
   .master-photo{flex:0 0 auto;width:min(250px,100%)}
   .foot{margin:0;border-radius:0}
@@ -453,6 +435,26 @@ body:has(dialog[open]){overflow:hidden}
 @media (max-width:1199px){.master-bird{display:none!important}}
 @media (max-width:590px){.master-photo{margin-inline:auto}}
 @media (max-width:360px){.hero h1{font-size:34px}}
+
+/* ---------- перемикач мови (випадайка) ---------- */
+.lang{position:relative;display:inline-block;margin-right:10px}
+.lang-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px 0 16px;border-radius:999px;border:1px solid rgba(56,63,70,.22);background:transparent;color:var(--ink);cursor:pointer;font:500 13px/1 var(--font-body,inherit);letter-spacing:.14em;transition:background .2s ease,border-color .2s ease}
+.lang-btn:hover{background:rgba(56,63,70,.06);border-color:rgba(56,63,70,.38)}
+.lang-chev{transition:transform .2s ease}
+.lang.is-open .lang-chev{transform:rotate(180deg)}
+.lang-list{position:absolute;right:0;top:calc(100% + 8px);z-index:5;min-width:156px;margin:0;padding:6px;list-style:none;border-radius:20px;background:var(--milk);border:1px solid var(--sand-line);box-shadow:0 10px 30px rgba(56,63,70,.14);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility 0s .18s}
+.lang.is-open .lang-list{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .18s ease}
+.lang-list button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:11px 14px;border:0;border-radius:14px;background:transparent;color:var(--ink);cursor:pointer;font:400 15px/1.2 var(--font-body,inherit);text-align:left}
+.lang-list button:hover{background:var(--sand)}
+.lang-list button.is-on{font-weight:500}
+.lang-list button.is-on::after{content:'';width:6px;height:11px;margin-top:-3px;border:solid var(--blue-mid);border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.lang--menu{display:none}
+@media (max-width:900px){
+  .lang--head{display:none}
+  .lang--menu{display:block;margin:10px 12px 8px}
+  .lang--menu .lang-list{position:static;display:none;min-width:0;margin-top:8px;padding:4px;box-shadow:none;opacity:1;visibility:visible;transform:none;transition:none;background:transparent;border:0}
+  .lang--menu.is-open .lang-list{display:block}
+}
 
 @media (min-width:901px) and (max-width:1279px){
 .lf-x{display:block}
@@ -506,11 +508,13 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
 <a href="#services">Послуги</a><a href="#masters">Майстри</a><a href="#rules">Правила</a><a href="#booking">Запис</a><a href="#contacts">Контакти</a>
 </nav>
 <div class="head-cta">
+<div class="lang lang--head" data-langbox><button type="button" class="lang-btn" data-lang-toggle aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><span data-lang-cur>UA</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><ul class="lang-list" role="listbox" aria-label="Language"><li><button type="button" role="option" data-lang="uk" aria-selected="true" class="is-on">Українська</button></li><li><button type="button" role="option" data-lang="en" aria-selected="false">English</button></li></ul></div>
 <a class="btn btn-dark btn--head" href="#booking" data-booking><span class="bl-def">Записатися</span><span class="bl-sel bl-full">Записатися на обране</span><span class="bl-sel bl-short">Записатися · <b data-chosen-n>0</b></span></a>
-<button type="button" class="burger" data-burger aria-expanded="false" aria-controls="mnav" aria-label="Відкрити меню"><span></span><span></span></button>
+<button type="button" class="burger" data-nolang data-burger aria-expanded="false" aria-controls="mnav" aria-label="Відкрити меню"><span></span><span></span></button>
 </div>
 <nav id="mnav" class="mnav" data-mnav aria-label="Меню сайту">
 <a href="#services">Послуги</a><a href="#masters">Майстри</a><a href="#rules">Правила</a><a href="#booking">Запис</a><a href="#contacts">Контакти</a>
+<div class="lang lang--menu" data-langbox><button type="button" class="lang-btn" data-lang-toggle aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><span data-lang-cur>UA</span><svg class="lang-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><ul class="lang-list" role="listbox" aria-label="Language"><li><button type="button" role="option" data-lang="uk" aria-selected="true" class="is-on">Українська</button></li><li><button type="button" role="option" data-lang="en" aria-selected="false">English</button></li></ul></div>
 </nav>
 </header>
 </div>
@@ -645,11 +649,6 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
 <button type="button" class="svc-btn" aria-pressed="false" aria-label="Обрати: Послуга в 4 руки"><span class="svc-btn-label">Обрати</span></button></div>
 </li>
 </ul>
-<div class="sel-strip" data-strip hidden>
-<div class="sel-text"><span class="sel-label">ВИ ОБРАЛИ</span><span class="sel-list sf" data-strip-list aria-live="polite"></span></div>
-<a class="sel-btn" href="#booking" data-booking>Записатися на обране</a>
-<button type="button" class="sel-x" data-clear aria-label="Скинути вибір"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-</div>
 </div>
 </section>
 
@@ -774,12 +773,11 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
 </div>
 </footer>
 
-<!-- BACK TO TOP -->
+<!-- ПЛАВАЮЧА ПІГУЛКА «Записатися на обране» -->
 <div class="sel-pill" data-pill aria-hidden="true">
-<a class="sel-pill-go" href="#services" data-pill-go tabindex="-1">
+<a class="sel-pill-go" href="#booking" data-booking data-pill-go tabindex="-1">
 <span class="sel-pill-n" data-pill-n>0</span>
-<span class="sel-pill-t" data-pill-t></span>
-<svg class="sel-pill-a" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+<span class="sel-pill-t">Записатися на обране</span>
 </a>
 <button type="button" class="sel-pill-x" data-clear data-pill-x tabindex="-1" aria-label="Скинути вибір"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
@@ -834,11 +832,266 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* =====================================================
-     ВИБІР ПОСЛУГ + смуга «Ви обрали»
+     МОВА: UA / EN
+     Розмітка написана українською. Англійська підставляється зі словника DICT:
+     ключ — українська стрічка, значення — переклад. Вибір запам'ятовується
+     (localStorage) і береться з адреси: ?lang=en
+     ===================================================== */
+  var DICT = /*I18N-START*/{
+ "Лелека Нейлс — манікюр, педикюр, нарощення у Луцьку": "Leleka Nails — manicure, pedicure and nail extensions in Lutsk",
+ "Манікюрний салон у Луцьку (Набережна 4, River Park): манікюр, педикюр, нарощення, дизайни. Троє майстрів, безпечні матеріали, онлайн-запис.": "Nail studio in Lutsk (4 Naberezhna St., River Park): manicure, pedicure, extensions and nail art. Three masters, safe materials, online booking.",
+ "Троє майстрів, лише безпечні матеріали та затишна студія, де ви почуваєтеся як удома. Онлайн-запис.": "Three masters, only safe materials and a cosy studio where you feel at home. Online booking.",
+ "До змісту": "Skip to content",
+ "Послуги": "Services",
+ "Майстри": "Masters",
+ "Правила": "Rules",
+ "Запис": "Booking",
+ "Контакти": "Contacts",
+ "Записатися": "Book",
+ "Записатися на обране": "Book selected",
+ "Записатися ·": "Book ·",
+ "Основна навігація": "Main navigation",
+ "Відкрити меню": "Open menu",
+ "Закрити меню": "Close menu",
+ "Меню сайту": "Site menu",
+ "НІГТІ · ЛУЦЬК": "NAILS · LUTSK",
+ "Настрій на цілий день починається з кінчиків": "Your mood for the whole day begins at your",
+ "пальців": "fingertips",
+ "Манікюр, педикюр, нарощення й дизайни. Три майстри, лише безпечні матеріали та затишна студія, де ви почуваєтеся як удома.": "Manicure, pedicure, extensions and nail art. Three masters, only safe materials and a cosy studio where you feel at home.",
+ "Записатися онлайн": "Book online",
+ "Послуги й ціни": "Services and prices",
+ "Рука з доглянутими нігтями": "Hand with well-groomed nails",
+ "Наш підхід до роботи": "How we work",
+ "Безпека": "Safety",
+ "Усі інструменти проходять повний цикл стерилізації. Дотримуємося санітарних норм у кожній процедурі.": "All instruments go through a full sterilisation cycle. We follow sanitary standards in every procedure.",
+ "Якість матеріалів": "Quality materials",
+ "Не працюємо базами. Зміцнення вже входить у вартість кожного манікюру. Працюємо виключно високоякісними й безпечними матеріалами.": "We don’t work with bases. Strengthening is already included in the price of every manicure. We use only high-quality, safe materials.",
+ "Результат": "Result",
+ "Гарантуємо міцність, тонкість і збереження архітектури нігтя; відсутність тріщин і сколів; цілі кути понад 4 тижні.": "We guarantee strength, a slim finish and a well-kept nail structure; no cracks or chips; intact corners for over 4 weeks.",
+ "Послуга в 4 руки": "Four-hands service",
+ "Двоє майстрів працюють одночасно: повноцінні комплекси манікюру і педикюру за 1,5 години.": "Two masters work at the same time: a full manicure and pedicure in 1.5 hours.",
+ "Запис онлайн за хвилину": "Book online in a minute",
+ "Оберіть послуги та зручний час у кілька кліків: без дзвінків і переписок.": "Pick your services and a time that suits you in a few clicks: no calls, no messaging.",
+ "Сервіс та зручності": "Comfort and extras",
+ "Кава, чай, солодощі, пледи й зарядні пристрої. Комфортний новий бізнес-центр із цілодобовою парковкою під охороною, перша година безкоштовна.": "Coffee, tea, sweets, blankets and phone chargers. A comfortable new business centre with 24-hour guarded parking, first hour free.",
+ "ПОСЛУГИ": "SERVICES",
+ "Оберіть, що вам": "Choose what",
+ "до душі": "you love",
+ "Можна додати кілька послуг: ми передамо їх у запис. Ціни чинні з 1 жовтня 2026.": "You can add several services and we’ll pass them on to the booking. Prices valid from 1 October 2026.",
+ "Манікюр": "Manicure",
+ "Педикюр": "Pedicure",
+ "Разом": "Together",
+ "Комплекс зі зміцненням": "Manicure with strengthening",
+ "Зняття, чистка, зміцнення та покриття.": "Removal, cleaning, strengthening and polish.",
+ "Молодший майстер": "Junior master",
+ "Топ-майстер": "Top master",
+ "від 750 ₴": "from 750 ₴",
+ "від 500 ₴": "from 500 ₴",
+ "від 900 ₴": "from 900 ₴",
+ "від 850 ₴": "from 850 ₴",
+ "Обрати": "Select",
+ "Обрано ✓": "Selected ✓",
+ "Гігієнічний манікюр": "Hygienic manicure",
+ "Зняття, чистка, покриття звичайним прозорим лаком за бажанням.": "Removal, cleaning and optional clear polish.",
+ "Нарощування": "Nail extensions",
+ "Ціна залежить від довжини.": "Price depends on length.",
+ "Френч / складні дизайни": "French / complex designs",
+ "Доплата до манікюру: від класичного френчу до авторських малюнків.": "Manicure add-on: from a classic French to custom art.",
+ "Повноцінний педикюр": "Full pedicure",
+ "Пальчики, покриття, стопи.": "Toes, polish, feet.",
+ "Гігієнічний педикюр + стопи": "Hygienic pedicure + feet",
+ "Гігієнічна чистка та догляд за пальчиками і стопами.": "Hygienic cleaning and care for toes and feet.",
+ "Чистка пальчиків": "Toe cleaning",
+ "Швидкий догляд за пальчиками.": "Quick toe care.",
+ "Скрабування / пілінг / маска": "Scrub / peeling / mask",
+ "Доплата до педикюру.": "Pedicure add-on.",
+ "МАЙСТРИ": "MASTERS",
+ "Троє,": "Three people",
+ "кому ви довірите": "you can trust",
+ "свої нігті": "with your nails",
+ "Аліна": "Alina",
+ "Богуслава": "Bohuslava",
+ "Олена": "Olena",
+ "Аліна, топ-майстер": "Alina, top master",
+ "Богуслава, молодший майстер": "Bohuslava, junior master",
+ "Олена, молодший майстер": "Olena, junior master",
+ "6 років досвіду. Виконує повний комплекс манікюру зі зміцненням за 60 хвилин. Найбільше любить френчі та «котяче око» і з радістю береться за нестандартні дизайни.": "6 years of experience. Does a full manicure with strengthening in 60 minutes. Loves French and “cat eye” most of all and gladly takes on custom designs.",
+ "Френч": "French",
+ "Котяче око": "Cat eye",
+ "Нестандартні дизайни": "Custom designs",
+ "2 роки досвіду. Створює нюдові манікюри та чіткі квадрати. Класичний френч виконує за 90 хвилин.": "2 years of experience. Creates nude manicures and clean square shapes. Does a classic French in 90 minutes.",
+ "Нюди": "Nudes",
+ "Чіткі квадрати": "Sharp squares",
+ "Класичний френч": "Classic French",
+ "4 роки досвіду. Виконує педикюр з акцентом на подологію: працює з мозолями, натоптишами та врослими нігтями. Має сертифікат подолога й далі вчиться в цьому напрямку.": "4 years of experience. Does pedicures with a focus on podology: treats calluses, corns and ingrown nails. Holds a podologist certificate and keeps studying in this field.",
+ "Подологія": "Podology",
+ "Врослі нігті": "Ingrown nails",
+ "РОБОТИ МАЙСТРА": "PORTFOLIO",
+ "Попередні роботи": "Previous works",
+ "Наступні роботи": "Next works",
+ "Нюдовий манікюр із перлинним шимером": "Nude manicure with a pearly shimmer",
+ "Білий френч, квадратна форма": "White French, square shape",
+ "Жовтий манікюр із ромашками": "Yellow manicure with daisies",
+ "Чорний френч, квадратна форма": "Black French, square shape",
+ "Графічний дизайн: чорно-блакитні соти": "Graphic design: black and blue honeycomb",
+ "Жовтий френч із сухоцвітами": "Yellow French with dried flowers",
+ "Бордовий манікюр, класичний квадрат": "Burgundy manicure, classic square",
+ "Молочний манікюр з перлинним ефектом": "Milky manicure with a pearl effect",
+ "Ніжно-блакитний манікюр": "Soft blue manicure",
+ "Френч з золотистим шимером": "French with golden shimmer",
+ "Червоний манікюр": "Red manicure",
+ "Темно-бордовий манікюр, коротка довжина": "Dark burgundy manicure, short length",
+ "Чорний педикюр, великий палець зблизька": "Black pedicure, big toe close-up",
+ "Червоний манікюр, мигдалеподібна форма": "Red manicure, almond shape",
+ "Червоний манікюр, квадратна форма": "Red manicure, square shape",
+ "Французький педикюр": "French pedicure",
+ "Французький манікюр, овальна форма": "French manicure, oval shape",
+ "Чорний педикюр": "Black pedicure",
+ "Нюдовий манікюр, квадратна форма": "Nude manicure, square shape",
+ "Французький манікюр з перлинним ефектом, квадратна форма": "French manicure with a pearl effect, square shape",
+ "ПЕРЕД ВІЗИТОМ": "BEFORE YOUR VISIT",
+ "запису": "for booking",
+ "Візит з дітьми": "Visiting with children",
+ "Просимо попереджати про візит з дітьми заздалегідь. У нас є інтерактивні дитячі ігри.": "Please let us know in advance if you’re coming with children. We have interactive games for kids.",
+ "Скасування запису": "Cancelling a booking",
+ "Якщо запис скасовується систематично, надалі записуємо лише за передоплатою.": "If bookings are cancelled repeatedly, we will only book you with a prepayment from then on.",
+ "Розклад та доплати": "Schedule and surcharges",
+ "Працюємо з понеділка по суботу з 8:00, останній запис — на 18:00. До топ-майстра можна записатися й у вихідні та після 18:00 — з доплатою 200 грн.": "We work Monday to Saturday from 8:00, last booking at 18:00. You can also book the top master on Sundays and after 18:00 for a 200 UAH surcharge.",
+ "ЗАПИС ОНЛАЙН": "BOOK ONLINE",
+ "Оберіть": "Choose",
+ "свій": "your",
+ "час": "time",
+ "Натисніть кнопку: збоку відкриється вікно запису, де можна вибрати майстра, дату й час.": "Tap the button: a booking window will open on the side where you can pick a master, date and time.",
+ "АДРЕСА": "ADDRESS",
+ "Набережна 4 (River Park), Луцьк": "4 Naberezhna St. (River Park), Lutsk",
+ "ТЕЛЕФОН": "PHONE",
+ "[ТЕЛЕФОН]": "[PHONE]",
+ "ГОДИНИ РОБОТИ": "OPENING HOURS",
+ "[ГОДИНИ РОБОТИ]": "[OPENING HOURS]",
+ "© 2026 Лелека Нейлс": "© 2026 Leleka Nails",
+ "Лелека Нейлс": "Leleka Nails",
+ "Онлайн-запис": "Online booking",
+ "Тут відкриється вікно сервісу онлайн-запису. Його ще треба підключити.": "The online booking widget will open here. It still needs to be connected.",
+ "МАЙСТЕР": "MASTER",
+ "Без різниці": "No preference",
+ "Скинути вибір": "Clear selection",
+ "Нагору": "Back to top",
+ "Закрити": "Close",
+ "Перегляд роботи майстра": "Master’s work viewer",
+ "Закрити перегляд": "Close viewer",
+ "Попереднє фото": "Previous photo",
+ "Наступне фото": "Next photo"
+}/*I18N-END*/;
+  var LANG = 'uk';
+  var TITLE_UA = document.title;
+  function norm(s) { return s.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function lookup(ua) {
+    var k = norm(ua), m;
+    if (!k) return null;
+    if (Object.prototype.hasOwnProperty.call(DICT, k)) return DICT[k];
+    if ((m = k.match(/^(\d+)–(\d+) з (\d+)$/))) return m[1] + '–' + m[2] + ' of ' + m[3];
+    if ((m = k.match(/^РОБОТА (\d+)$/))) return 'WORK ' + m[1];
+    if ((m = k.match(/^від (.+)$/))) return 'from ' + m[1];
+    if ((m = k.match(/^Обрати: (.+)$/))) return 'Select: ' + (lookup(m[1]) || m[1]);
+    if ((m = k.match(/^Збільшити фото роботи (\d+): (.+)$/))) return 'Enlarge work photo ' + m[1] + ': ' + (lookup(m[2]) || m[2]);
+    return null;
+  }
+  // переклад рядка, який JS малює сам (підписи кнопок, лічильники)
+  function T(ua) {
+    if (LANG !== 'en') return ua;
+    var r = lookup(ua);
+    return r === null ? ua : r;
+  }
+
+  function applyLang(lang) {
+    LANG = lang;
+    document.documentElement.lang = lang === 'en' ? 'en' : 'uk';
+
+    // текст
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, nodes = [];
+    while ((n = w.nextNode())) {
+      var pn = n.parentNode.nodeName;
+      if (pn !== 'SCRIPT' && pn !== 'STYLE') nodes.push(n);
+    }
+    nodes.forEach(function (t) {
+      var orig = t.__ua !== undefined ? t.__ua : t.nodeValue;
+      if (lang === 'en') {
+        var tr = lookup(orig);
+        if (tr !== null) { t.__ua = orig; t.nodeValue = orig.match(/^\s*/)[0] + tr + orig.match(/\s*$/)[0]; }
+      } else if (t.__ua !== undefined) {
+        t.nodeValue = t.__ua; t.__ua = undefined;
+      }
+    });
+
+    // атрибути (alt, aria-label, мета-теги)
+    function attrs(el, names) {
+      var st = el.__uaAttr || (el.__uaAttr = {});
+      names.forEach(function (a) {
+        if (!el.hasAttribute(a)) return;
+        var orig = st[a] !== undefined ? st[a] : el.getAttribute(a);
+        if (lang === 'en') {
+          var tr = lookup(orig);
+          if (tr !== null) { st[a] = orig; el.setAttribute(a, tr); }
+        } else if (st[a] !== undefined) {
+          el.setAttribute(a, st[a]); st[a] = undefined;
+        }
+      });
+    }
+    $$('[alt],[aria-label],[title]').forEach(function (el) {
+      if (!el.hasAttribute('data-nolang')) attrs(el, ['alt', 'aria-label', 'title']);
+    });
+    $$('meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(function (el) { attrs(el, ['content']); });
+    document.title = lang === 'en' ? (lookup(TITLE_UA) || TITLE_UA) : TITLE_UA;
+
+    $$('[data-lang]').forEach(function (b) {
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('[data-lang-cur]').forEach(function (s) { s.textContent = lang === 'en' ? 'EN' : 'UA'; });
+    document.dispatchEvent(new Event('langchange'));
+  }
+  function readLang() {
+    var m = /[?&]lang=([a-z]+)/i.exec(location.search);
+    if (m) return /^en/i.test(m[1]) ? 'en' : 'uk';
+    try { var v = localStorage.getItem('leleka-lang'); if (v === 'en' || v === 'uk') return v; } catch (e) {}
+    return 'uk';
+  }
+  function setLang(l) {
+    try { localStorage.setItem('leleka-lang', l); } catch (e) {}
+    try {
+      var u = new URL(location.href);
+      if (l === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+    applyLang(l);
+  }
+  function closeLangBoxes(except) {
+    $$('[data-langbox]').forEach(function (bx) {
+      if (bx === except) return;
+      bx.classList.remove('is-open');
+      $('[data-lang-toggle]', bx).setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var tg = e.target.closest && e.target.closest('[data-lang-toggle]');
+    if (tg) {
+      var bx = tg.closest('[data-langbox]'), open = !bx.classList.contains('is-open');
+      closeLangBoxes(bx);
+      bx.classList.toggle('is-open', open);
+      tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    var b = e.target.closest && e.target.closest('[data-lang]');
+    if (b) { e.preventDefault(); setLang(b.getAttribute('data-lang')); closeLangBoxes(null); return; }
+    if (!e.target.closest || !e.target.closest('[data-langbox]')) closeLangBoxes(null);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLangBoxes(null); });
+
+  /* =====================================================
+     ВИБІР ПОСЛУГ + плаваюча пігулка
      ===================================================== */
   var cards = $$('.svc');
-  var strip = $('[data-strip]');
-  var stripList = $('[data-strip-list]');
   var selected = {}; // id -> true
 
   function chosenNames() {
@@ -852,34 +1105,19 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
       var btn = $('.svc-btn', c);
       c.classList.toggle('is-on', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      $('.svc-btn-label', btn).textContent = on ? 'Обрано ✓' : 'Обрати';
+      $('.svc-btn-label', btn).textContent = T(on ? 'Обрано ✓' : 'Обрати');
     });
     var names = chosenNames();
-    strip.hidden = names.length === 0;
     document.documentElement.classList.toggle('has-chosen', names.length > 0);
     $$('[data-chosen-n]').forEach(function (n) { n.textContent = names.length; });
-    stripList.textContent = names.join(' + ');
-    if (typeof freezeLeaves === 'function' && leafLayer) freezeLeaves();
     if (typeof renderPill === 'function' && typeof pill !== 'undefined' && pill) renderPill(names);
   }
 
-  // Гілочки на фоні прив'язані до висоти секції. Смуга «Ви обрали» її збільшує,
-  // тому фіксуємо висоту шару з гілочками «без смуги» — і вони більше не стрибають.
-  var svcSection = $('#services'), leafLayer = $('.leaf-layer', svcSection);
-  function freezeLeaves() {
-    var extra = 0;
-    if (!strip.hidden) extra = strip.offsetHeight + (parseFloat(getComputedStyle(strip).marginTop) || 0);
-    leafLayer.style.setProperty('--svc-h', (svcSection.offsetHeight - extra) + 'px');
-  }
-  window.addEventListener('resize', freezeLeaves);
-  window.addEventListener('load', freezeLeaves);
-
-  // плаваюча пігулка «Обрано» (на мобільній): видно, що вибір спрацював, і де його дивитись
-  var pill = $('[data-pill]'), pillGo = $('[data-pill-go]'), pillX = $('[data-pill-x]'), pillN = $('[data-pill-n]'), pillT = $('[data-pill-t]');
+  // плаваюча пігулка «Записатися на обране»: видно, коли є обрані послуги
+  var pill = $('[data-pill]'), pillGo = $('[data-pill-go]'), pillX = $('[data-pill-x]'), pillN = $('[data-pill-n]');
   var lastCount = 0;
   function renderPill(names) {
     pillN.textContent = names.length;
-    pillT.textContent = names.length ? 'Обрано: ' + names[0] + (names.length > 1 ? ' + ще ' + (names.length - 1) : '') : '';
     if (names.length && names.length !== lastCount) {
       pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
     }
@@ -891,24 +1129,12 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
   if (/iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
     root.classList.add('ios');
   }
-  // Пігулка видна, поки є обрані послуги і блок «Ви обрали» не на екрані; рахуємо за положенням на екрані
-  // (а не через IntersectionObserver — на iOS він запізнюється під час інерційного скролу).
-  // Пігулка ховається, щойно блок «Ви обрали» з'являється на екрані (див. pillState).
-  // Інакше вона вже тут і стрілкою показує, де блок: вниз — він нижче, вгору — ми його проскочили.
-  var HEAD_H = 70;
-  function pillState() {
-    if (strip.hidden) return { show: false, up: false };
-    var vh = window.innerHeight, s = strip.getBoundingClientRect();
-    // Пігулка ховається, щойно блок «Ви обрали» починає виїжджати знизу (щоб не перекривати його),
-    // і повертається, коли блок майже зник за шапкою вгорі.
-    var inView = s.top < vh + 10 && s.bottom > HEAD_H + 30;
-    return { show: !inView, up: (s.top + s.bottom) / 2 < vh / 2 };
-  }
+  // Пігулка ховається, коли внизу вже видно власну велику кнопку запису (блок «Запис» і футер).
+  var bookingSec = $('#booking');
   function togglePill(count) {
-    var st = pillState();
-    var on = (count === undefined ? chosenNames().length : count) > 0 && st.show;
+    var n = count === undefined ? chosenNames().length : count;
+    var on = n > 0 && bookingSec.getBoundingClientRect().top > window.innerHeight - 40;
     pill.classList.toggle('is-on', on);
-    pill.classList.toggle('up', st.up);
     pill.setAttribute('aria-hidden', on ? 'false' : 'true');
     pillGo.tabIndex = on ? 0 : -1; pillX.tabIndex = on ? 0 : -1;
     root.classList.toggle('has-pill', on);
@@ -925,14 +1151,6 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
   window.addEventListener('scroll', schedulePill, { passive: true });
   window.addEventListener('resize', schedulePill);
   window.addEventListener('load', schedulePill);
-  pillGo.addEventListener('click', function (e) {
-    e.preventDefault();
-    // не scrollIntoView: він заодно зсуває вбік секцію, де гілочки виступають за край
-    var r = strip.getBoundingClientRect();
-    window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - window.innerHeight / 2, behavior: 'smooth' });
-    strip.classList.remove('flash'); void strip.offsetWidth; strip.classList.add('flash');
-  });
-
   $$('[data-clear]').forEach(function (b) {
     b.addEventListener('click', function () { selected = {}; renderServices(); });
   });
@@ -944,6 +1162,7 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
     });
   });
   renderServices();
+  document.addEventListener('langchange', renderServices);
 
   /* =====================================================
      ЗАПИС ОНЛАЙН (заглушка під сторонній віджет)
@@ -953,7 +1172,7 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
   var panel = $('#booking-panel');
 
   function masterLabel(key) {
-    if (!key || key === 'any') return CONFIG.MASTERS.any;
+    if (!key || key === 'any') return T(CONFIG.MASTERS.any);
     var el = $('[data-master-name="' + key + '"]');
     return el ? el.textContent.trim() : key;
   }
@@ -969,7 +1188,7 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
       return;
     }
     // ----- заглушка: панель збоку з підсумком вибору -----
-    $('[data-sum-services]', panel).textContent = services.length ? services.join(', ') : '—';
+    $('[data-sum-services]', panel).textContent = services.length ? services.map(T).join(', ') : '—';
     $('[data-sum-master]', panel).textContent = masterLabel(master);
     if (typeof panel.showModal === 'function') {
       if (!panel.open) panel.showModal();
@@ -1023,8 +1242,9 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
   function setMenu(open) {
     mnav.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+    burger.setAttribute('aria-label', T(open ? 'Закрити меню' : 'Відкрити меню'));
   }
+  document.addEventListener('langchange', function () { setMenu(mnav.classList.contains('is-open')); });
   burger.addEventListener('click', function (e) { e.stopPropagation(); setMenu(!mnav.classList.contains('is-open')); });
   mnav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('click', function (e) {
@@ -1067,6 +1287,7 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
   var lbSet = [], lbIdx = 0, lbMaster = 1;
 
   var lbBuilt = null;
+  document.addEventListener('langchange', function () { lbBuilt = null; });
   // усі фото набору кладемо в DOM одразу і декодуємо наперед: перемикання без «мигання» порожнім кадром
   function buildLb() {
     if (lbBuilt === lbSet) return;
@@ -1078,7 +1299,7 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
         node.removeAttribute('data-full');
         if (node.decode) node.decode().catch(function () {});
       }
-      if (node.classList.contains('ph')) node.textContent = node.textContent + ' · МАЙСТЕР 0' + lbMaster;
+      if (node.classList.contains('ph')) node.textContent = node.textContent + (LANG === 'en' ? ' · MASTER 0' : ' · МАЙСТЕР 0') + lbMaster;
       node.setAttribute('aria-hidden', 'true');
       lbImg.appendChild(node);
     });
@@ -1129,7 +1350,7 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
       var first = Math.round(track.scrollLeft / s);
       var vis = Math.max(1, Math.floor((track.clientWidth + 14) / s));
       var last = Math.min(tiles.length, first + vis);
-      label.textContent = (first + 1) + '–' + last + ' з ' + tiles.length;
+      label.textContent = T((first + 1) + '–' + last + ' з ' + tiles.length);
       var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
       var cur = atEnd ? tiles.length - 1 : first;
       for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('is-on', k === cur);
@@ -1138,6 +1359,7 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
       prev.disabled = track.scrollLeft <= 1;
       next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
     }
+    document.addEventListener('langchange', update);
     var raf = false;
     track.addEventListener('scroll', function () {
       if (raf) return; raf = true;
@@ -1269,6 +1491,8 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
     if (current) hold();
     window.addEventListener('load', function () { if (!forced) onScroll(); });
   })();
+
+  applyLang(readLang());
 })();
 
 </script>
