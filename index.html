@@ -250,19 +250,16 @@ html{scroll-padding-top:92px}
   .ios.has-pill .to-top{bottom:72px}
   .has-pill .to-top{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
-/* планшет і десктоп: невелика світла пігулка по центру внизу */
+/* планшет і десктоп: той самий темний стиль, але компактна й по центру внизу */
 @media (min-width:901px){
-  .sel-pill{left:50%;bottom:28px;width:max-content;max-width:min(460px,calc(100vw - 200px));margin-left:0;border-radius:999px;
-    background:rgba(252,250,247,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);
-    border:1px solid #D8CEC4;box-shadow:0 8px 28px rgba(56,63,70,.14);transform:translate(-50%,16px)}
+  .sel-pill{left:50%;bottom:28px;width:max-content;max-width:min(460px,calc(100vw - 200px));border-radius:999px;
+    background:var(--ink);color:var(--milk);box-shadow:0 6px 24px rgba(56,63,70,.28);transform:translate(-50%,16px)}
   .sel-pill.is-on{transform:translate(-50%,0)}
-  .sel-pill-go{padding:7px 6px 7px 7px;gap:10px;border-radius:999px}
-  .sel-pill-n{width:26px;height:26px;background:var(--blue-mid);color:var(--milk);font-size:13px}
-  .sel-pill-t{font-size:14px}
-  .sel-pill-a{color:var(--blue-mid)}
-  .sel-pill-x{width:30px;height:30px;margin:0 7px 0 0;border:1px solid #D8CEC4;color:var(--blue-mid);transition:background .2s,color .2s,border-color .2s}
-  .sel-pill-x:hover{background:var(--ink);border-color:var(--ink);color:var(--milk)}
-  .sel-pill-go:hover .sel-pill-t{color:var(--blue-mid)}
+  .sel-pill-go{padding:10px 4px 10px 10px}
+  .sel-pill-x{width:40px;height:40px;margin:0 8px 0 2px;border:1px solid rgba(248,246,242,.35);transition:background .2s,color .2s}
+  .sel-pill-x:hover{background:var(--milk);color:var(--ink)}
+  .sel-pill-n{width:28px;height:28px;background:var(--milk);color:var(--ink);font-size:14px}
+  .sel-pill-t{font-size:15px}
 }
 @keyframes pillbump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
 @keyframes stripflash{0%,100%{box-shadow:0 0 0 0 rgba(143,166,182,0)}30%{box-shadow:0 0 0 6px rgba(143,166,182,.55)}}
