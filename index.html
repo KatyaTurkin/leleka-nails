@@ -255,24 +255,27 @@ html{scroll-padding-top:92px}
 
 /* мобільна: на всю ширину, темна */
 @media (max-width:900px){
-  .sel-pill{left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));border-radius:999px;background:var(--ink);color:var(--milk);box-shadow:0 6px 24px rgba(56,63,70,.28)}
+  .sel-pill{left:16px;right:16px;bottom:8px;border-radius:999px;background:var(--ink);color:var(--milk);box-shadow:0 6px 24px rgba(56,63,70,.28)}
   .sel-pill-go{padding:10px 14px 10px 10px}
   .sel-pill-x{width:40px;height:40px;margin:0 8px 0 2px;border:1px solid rgba(248,246,242,.35)}
   .sel-pill-n{width:28px;height:28px;background:var(--milk);color:var(--ink);font-size:14px}
   .sel-pill-t{font-size:15px}
   /* iPhone: нижня панель Safari лежить поверх сторінки — піднімаємо пігулку й кнопку «нагору» над нею */
-  .ios .sel-pill{bottom:6px}
   .ios .to-top{bottom:6px}
-  .ios.has-pill .to-top{bottom:72px}
-  .has-pill .to-top{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .ios.has-pill .to-top{bottom:66px}
+  .has-pill .to-top{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
   /* вбудовані браузери на iPhone (Instagram, Telegram…): нижньої панелі Safari немає, тож відступ від краю помірний — не липне до закруглення, але й не висить високо */
-  .ios.in-app .sel-pill{bottom:20px}
-  .ios.in-app .to-top{bottom:20px}
-  .ios.in-app.has-pill .to-top{bottom:80px}
+  .ios.embedded .to-top{bottom:8px}
+  .ios.embedded.has-pill .to-top{bottom:66px}
+}
+/* планшет (601–900): пігулка компактна й по центру, не на всю ширину */
+@media (min-width:601px) and (max-width:900px){
+  .sel-pill{left:50%;right:auto;width:max-content;max-width:calc(100vw - 32px);transform:translate(-50%,16px)}
+  .sel-pill.is-on{transform:translate(-50%,0)}
 }
 /* планшет і десктоп: той самий темний стиль, але компактна й по центру внизу */
 @media (min-width:901px){
-  .sel-pill{left:50%;bottom:16px;width:max-content;max-width:min(460px,calc(100vw - 200px));border-radius:999px;
+  .sel-pill{left:50%;bottom:8px;width:max-content;max-width:min(460px,calc(100vw - 200px));border-radius:999px;
     background:var(--ink);color:var(--milk);box-shadow:0 6px 24px rgba(56,63,70,.28);transform:translate(-50%,16px)}
   .sel-pill.is-on{transform:translate(-50%,0)}
   .sel-pill-go{padding:10px 14px 10px 10px}
@@ -497,12 +500,14 @@ body:has(dialog[open]){overflow:hidden}
 {"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Лелека Нейлс","address":{"@type":"PostalAddress","streetAddress":"Набережна 4 (River Park)","addressLocality":"Луцьк","addressCountry":"UA"},"telephone":"+380508407688","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"18:00"},"sameAs":["https://instagram.com/leleka.nails.studio"]}
 </script>
 <script>
-/* Вбудовані браузери (Telegram, Instagram, Facebook…): там липка шапка зміщується відносно екрана, тому в них шапка прокручується разом зі сторінкою.
+/* Вбудовані браузери: клас embedded (для відступів знизу). У Telegram та подібних шапка не липне й прокручується геть разом зі сторінкою (клас in-app); в Instagram шапка липка, як у Safari.
    Для перевірки на телефоні: ?hdr=sticky (завжди липка) або ?hdr=scroll (завжди прокручується) */
 (function(){var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 var q=/[?&]hdr=(sticky|scroll)/.exec(location.search);
 var app=/Telegram|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|Viber|Snapchat|musical_ly|Bytedance|TikTok|LinkedInApp|Twitter|Pinterest|GSA\/|; wv\)/i.test(u)||(ios&&!/Safari\//.test(u));
-if(q?q[1]==='scroll':app)document.documentElement.classList.add('in-app');})();
+var ig=/Instagram/i.test(u),h=document.documentElement;
+if(app)h.classList.add('embedded');
+if(q?q[1]==='scroll':(app&&!ig))h.classList.add('in-app');})();
 </script>
 </head>
 <body id="top">
@@ -1240,7 +1245,7 @@ if(q?q[1]==='scroll':app)document.documentElement.classList.add('in-app');})();
     document.body.appendChild(dbg);
     var showDbg = function () {
       var r = head.getBoundingClientRect(), vv = window.visualViewport;
-      dbg.textContent = 'in-app: ' + root.classList.contains('in-app') + ' | head.top: ' + Math.round(r.top) + ' | scrollY: ' + Math.round(window.scrollY) +
+      dbg.textContent = 'in-app: ' + root.classList.contains('in-app') + ' | embedded: ' + root.classList.contains('embedded') + ' | head.top: ' + Math.round(r.top) + ' | scrollY: ' + Math.round(window.scrollY) +
         ' | innerH: ' + window.innerHeight + (vv ? ' | vv.top: ' + Math.round(vv.offsetTop) + ' vv.h: ' + Math.round(vv.height) : '') + '\n' + navigator.userAgent;
     };
     window.addEventListener('scroll', showDbg, { passive: true }); window.addEventListener('resize', showDbg); showDbg();
