@@ -265,6 +265,10 @@ html{scroll-padding-top:92px}
   .ios .to-top{bottom:6px}
   .ios.has-pill .to-top{bottom:72px}
   .has-pill .to-top{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  /* вбудовані браузери на iPhone (Instagram, Telegram…): нижньої панелі Safari немає, а вікно закруглене й має «смужку» дому — відступ знизу більший */
+  .ios.in-app .sel-pill{bottom:calc(max(env(safe-area-inset-bottom,0px),24px) + 14px)}
+  .ios.in-app .to-top{bottom:calc(max(env(safe-area-inset-bottom,0px),24px) + 14px)}
+  .ios.in-app.has-pill .to-top{bottom:calc(max(env(safe-area-inset-bottom,0px),24px) + 14px + 62px)}
 }
 /* планшет і десктоп: той самий темний стиль, але компактна й по центру внизу */
 @media (min-width:901px){
