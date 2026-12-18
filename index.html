@@ -104,21 +104,16 @@ html{scroll-padding-top:92px}
 
 /* ---------- ДОВІРА ---------- */
 .trust{max-width:1440px;margin:0 auto;padding:72px var(--pad)}
-.trust-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:32px}
-.trust-item{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;font-size:16px}
+.trust-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 48px}
+.trust-item{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.trust-t{margin:0 0 10px;font-family:var(--font-head);font-weight:400;font-size:24px;line-height:1.1}
+.trust-p{margin:0 auto;max-width:34ch;font-size:16px;line-height:1.6;color:var(--ink-3)}
 
 /* ---------- ІНФОРМАЦІЯ ---------- */
 .info{position:relative;overflow:hidden;padding:24px 0 96px}
 .info-inner{position:relative;z-index:1}
-.info-head{position:relative}
+.info-head{position:relative;padding-bottom:56px}
 .info-bird{position:absolute;z-index:0;top:-30px;left:490px;height:225px;width:auto;fill:var(--blue);opacity:.45;transform:scaleX(-1) rotate(6deg);transform-origin:50% 100%;pointer-events:none}
-.info-group+.info-group{margin-top:48px}
-.info-h{font-size:30px;line-height:1.1;margin-bottom:20px}
-.info-group--rules{position:relative;overflow:hidden;padding:32px;border-radius:36px;background:var(--blue-pale);border:1px solid rgba(143,166,182,.45)}
-.info-group--rules .info-card{background:var(--milk);border-color:rgba(143,166,182,.35)}
-.info-group--rules .info-ic{background:var(--blue-pale)}
-.info-group--rules>*:not(.lf){position:relative;z-index:1}
-.lf-rules{width:380px;right:-90px;top:-40px;opacity:.3;transform:rotate(168deg)}
 .info-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .info-card{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:28px;border:1px solid var(--sand-line);background:var(--card)}
 .info-ic{width:56px;height:56px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center}
@@ -345,15 +340,14 @@ body:has(dialog[open]){overflow:hidden}
     -webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent 0,#000 38%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 22%);mask-composite:intersect}
   .trust{padding:56px 24px}
-  .trust-list{grid-template-columns:repeat(5,1fr);gap:16px}
-  .trust-item{font-size:15px}
+  .trust-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px}
+  .trust-p{font-size:15px}
   .lf-hide:not(.l-foot){display:none}
   .keep-a{width:380px;left:-90px;top:20px;opacity:.18}
   .keep-b{width:400px;right:-100px;top:auto;bottom:30px;opacity:.32}
   .keep-c{display:none}
   .info-bird{height:200px;left:400px;top:-30px}
-  .keep-i1{width:420px;right:-110px;top:10px;opacity:.34}
-  .keep-i2{width:380px;left:-90px;bottom:30px;top:auto;opacity:.16}
+  .info-head{padding-bottom:52px}
   .keep-cta1{width:240px;right:14px;top:10px}
   .keep-cta2{width:230px;left:14px;bottom:10px}
   .l-foot{width:200px;right:24px;bottom:100px}
@@ -387,21 +381,19 @@ body:has(dialog[open]){overflow:hidden}
   .keep-b{width:280px;right:-90px;top:auto;bottom:40px;opacity:.3}
   .keep-c{display:none}
   .info-bird{height:150px;left:auto;right:0;top:-14px;opacity:.4}
-  .keep-i1{width:280px;right:-90px;top:6px;opacity:.32}
-  .keep-i2{width:300px;left:-100px;bottom:30px;top:auto;opacity:.16}
-  .lf-rules{width:240px;right:-70px;top:-30px}
+  .info-head{padding-bottom:20px}
   .keep-cta1{width:200px;right:-30px;top:-6px;opacity:.22}
   .keep-cta2{width:190px;left:-34px;bottom:-6px;opacity:.18}
   .trust{padding:48px 20px}
-  .trust-list{grid-template-columns:repeat(2,1fr);gap:32px 16px}
-  .trust-item:last-child{grid-column:1/-1}
+  .trust-list{grid-template-columns:1fr;gap:28px}
+  .trust-item{flex-direction:row;align-items:flex-start;text-align:left;gap:18px}
+  .trust-item svg{flex:0 0 auto;margin-top:2px}
+  .trust-t{font-size:22px;margin-bottom:6px}
+  .trust-p{margin:0;max-width:none}
   .sel-strip{border-radius:28px;padding:22px 20px;flex-direction:column;align-items:stretch}
   .info{padding:8px 0 64px}
   .info-cards{grid-template-columns:1fr;gap:14px}
   .info-card{padding:24px}
-  .info-h{font-size:26px}
-  .info-group--rules{padding:20px 16px;border-radius:28px}
-  .info-group--rules .info-h{padding-left:8px}
   .sel-list{min-height:0}
   .sel-strip .sel-x{position:absolute;top:14px;right:14px;width:40px;height:40px}
   .sel-strip .sel-text{padding-right:48px}
@@ -463,7 +455,7 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
 <header class="hero-head">
 <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDEgNzM1Ij48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiMzODNGNDYiIHN0cm9rZT0iIzM4M0Y0NiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTYuMyw3MjcuNEM1LjYsNzI1LjQgNy42LDcyNC4wIDExLjUsNzI0LjBDMjQuMiw3MjMuOCAzOS45LDcxNC41IDQ3LjUsNzAyLjVDNTQuMiw2OTEuOSA1NS40LDY4Ny4xIDU1LjQsNjcwLjVDNTUuMyw2NDAuOSA0OS42LDYxOC4xIDIzLjYsNTQ0LjVDLTUuMSw0NjMuNCAxLjUsNDA4LjcgNDUuMiwzNjYuNUM3MS41LDM0MC45IDk5LjQsMzI4LjMgMTM5LjAsMzI0LjFDMTQ0LjIsMzIzLjUgMTYwLjQsMzIyLjYgMTc1LjAsMzIyLjBDMjI3LjMsMzIwLjAgMjQ1LjgsMzE2LjkgMjY1LjIsMzA2LjhDMjg5LjYsMjk0LjIgMjg5LjcsMjc2LjkgMjY1LjQsMjQ5LjRDMjUwLjYsMjMyLjYgMjMwLjgsMjE5LjcgMTk0LjAsMjAzLjBDMTYyLjksMTg4LjkgMTQ5LjIsMTgxLjAgMTM5LjAsMTcxLjVDMTM2LjAsMTY4LjYgMTMwLjksMTY0LjggMTI3LjcsMTYzLjBDODcuNCwxNDAuNCA2MC43LDgzLjkgNjkuNiw0MC40QzcyLjgsMjQuOSA4MS45LDUuNSA4NS44LDYuMkM4Ny4zLDYuNSA4Ny41LDguNCA4Ny42LDIzLjVDODguMCw4NS44IDEyMS45LDEyNy41IDE4OC41LDE0Ny43QzIwMC4wLDE1MS4xIDIxMC42LDE1My40IDIzNS4wLDE1Ny41QzI1My4zLDE2MC42IDI2NS4xLDE2My41IDI3Mi4xLDE2Ni40QzI3My4zLDE2Ni45IDI3NC42LDE2NC42IDI3OC40LDE1NS4wQzI4Ni4yLDEzNS41IDI5NS4xLDEyNC41IDMwOC4zLDExOC4xQzMyMC41LDExMi4xIDMyNC4xLDExMS42IDM1Mi4wLDExMS40QzM2Ni4wLDExMS40IDM4MS41LDExMS4wIDM4Ni4zLDExMC42QzM5NS4yLDEwOS44IDM5NS4yLDEwOS44IDM5NC44LDExMi4yQzM5NC42LDExMy44IDM5Mi4yLDExNi4wIDM4Ny4wLDExOS41QzM1NS44LDE0MC4yIDM0My4xLDE1MS40IDMzNC43LDE2NS44QzMyNy45LDE3Ny40IDMyNS43LDE4My4zIDMyMS4xLDIwMi42QzMxMS41LDI0Mi4yIDMwOC44LDI1MC40IDMwMi4wLDI2MC4wQzI5Ni43LDI2Ny40IDI5My4wLDI3NS4zIDI4Ny41LDI5MS4xQzI4MS4wLDMxMC4wIDI3NS43LDMxOC42IDI2MS43LDMzMi45QzI0Ny40LDM0Ny42IDIzMy41LDM1Ny4yIDIwNy44LDM3MC4xQzE4Mi4wLDM4My4xIDE2OC40LDM5Mi42IDE1MS45LDQwOS42QzEyMS41LDQ0MS4xIDk3LjAsNDg5LjUgODguOCw1MzQuNUM4Ny45LDUzOS41IDg3LjUsNTU1LjEgODcuNSw1ODkuMEM4Ny41LDY0MC4zIDg3LjIsNjQ0LjMgODEuNSw2NjUuOEM3NC40LDY5Mi41IDU4LjEsNzEyLjggMzUuNiw3MjMuMEMyMy4yLDcyOC42IDcuNyw3MzEuMCA2LjMsNzI3LjRaTTU2LjEsNzAzLjNDNzguMiw2ODAuMCA4NS45LDY0Ni43IDgzLjEsNTg2LjBDODEuOSw1NjAuMiA4Mi41LDU0NS44IDg1LjYsNTI5LjBDOTQuNiw0NzkuNiAxMjguMCw0MjEuMyAxNjMuNywzOTIuNUMxNjcuMSwzODkuOCAxNjkuNywzODcuNCAxNjkuNiwzODcuMkMxNjguOCwzODYuNSAxNDMuMCw0MDAuMSAxMzQuMiw0MDUuOUMxMjMuNSw0MTIuOSAxMDkuMSw0MjYuNCAxMDIuMSw0MzUuOUM4Mi4wLDQ2Mi45IDY1LjEsNTA3LjUgNTQuMyw1NjEuNUM1MC44LDU3OC44IDUxLjcsNjExLjggNTYuNCw2MzguMEM2My4wLDY3NS4zIDYxLjIsNjkyLjAgNDkuMSw3MDcuOUM0NS4wLDcxMy4zIDQ5LjMsNzEwLjQgNTYuMSw3MDMuM1pNNTIuNSw1NDkuMEM2My4yLDQ5Ny41IDgzLjIsNDUwLjAgMTA0LjYsNDI2LjBDMTIxLjIsNDA3LjIgMTQyLjksMzkzLjQgMTc5LjUsMzc4LjBDMjIxLjAsMzYwLjcgMjQxLjEsMzQ4LjIgMjYwLjMsMzI4LjFDMjY5LjgsMzE4LjEgMjcyLjMsMzEzLjggMjYzLjgsMzIyLjBDMjQ4LjIsMzM3LjEgMjI3LjQsMzQ2LjggMTkzLjgsMzU0LjZDMTczLjksMzU5LjIgMTYzLjIsMzYyLjIgMTUzLjQsMzY2LjBDMTAxLjksMzg1LjYgNTguOSw0MzIuOCA0NC43LDQ4NS4wQzQwLjUsNTAwLjUgNDAuMiw1MjguNCA0My44LDU1OS4wQzQ2LjcsNTgzLjIgNDcuMCw1ODMuOSA0OC42LDU3MS41QzQ5LjMsNTY2LjAgNTEuMSw1NTUuOSA1Mi41LDU0OS4wWk0zOS45LDU2MS45QzM2LjksNTM3LjUgMzYuMyw1MDYuNCAzOC40LDQ5NC4wQzQ1LjksNDUxLjAgNzYuNiw0MDYuNyAxMTcuNSwzNzkuN0MxMzcuMiwzNjYuOCAxNTIuOCwzNjAuNSAxODYuNywzNTIuMEMyMjkuOSwzNDEuMyAyNDQuOSwzMzQuNCAyNjEuOCwzMTguMEMyNjguNCwzMTEuNSAyNjkuMiwzMDkuOCAyNjQuMywzMTIuM0MyNDguOCwzMjAuMyAyMjMuNSwzMjQuMiAxNzYuNiwzMjYuMEMxNDYuMywzMjcuMiAxMzUuMSwzMjguMiAxMjAuMiwzMzEuMUM2NC44LDM0Mi4xIDE5LjksMzg2LjEgMTIuMSw0MzcuNEM3LjAsNDcwLjUgMTEuNyw0OTcuOCAzMi45LDU1OC4wQzQyLjgsNTg2LjAgNDIuOCw1ODYuMCAzOS45LDU2MS45Wk0yODYuNSwyNjQuOEMyODQuMSwyNDYuMSAyNzQuMSwyMjcuMSAyNjAuOCwyMTUuOEMyNDMuNiwyMDEuMyAyMjcuNiwxOTQuNCAxODQuOSwxODMuMUMxNzAuNCwxNzkuMyAxNTYuNiwxNzUuNCAxNTQuMiwxNzQuNkMxNTEuOSwxNzMuOCAxNTAuMCwxNzMuNSAxNTAuMCwxNzQuMEMxNTAuMCwxNzYuOCAxNjQuNiwxODQuNyAyMDMuMCwyMDIuNUMyNDQuMywyMjEuNyAyNjguOSwyNDEuMCAyODIuMCwyNjQuMkMyODYuMCwyNzEuNSAyODcuNCwyNzEuNiAyODYuNSwyNjQuOFpNMjk0LjMsMjYwLjJDMjk1LjgsMjU1LjcgMjk2LjEsMjU0LjIgMjk3LjYsMjQ2LjBDMjk4LjgsMjM5LjEgMjk4LjEsMjE1LjQgMjk2LjUsMjA4LjRDMjk0LjAsMTk3LjYgMjg3LjcsMTg1LjUgMjgxLjEsMTc4LjlDMjcxLjQsMTY5LjIgMjY0LjAsMTY2LjYgMjMwLjAsMTYxLjBDMTg4LjcsMTU0LjEgMTYwLjEsMTQ0LjIgMTM2LjEsMTI4LjNDMTA1LjAsMTA3LjcgODUuMSw3MS4yIDgzLjMsMzEuMkM4Mi42LDE2LjcgODEuNywxNi4yIDc3LjcsMjcuN0M2NC44LDY1LjUgNzYuNSwxMDkuOSAxMDcuOCwxNDEuOEMxMjYuMSwxNjAuNSAxNDAuNiwxNjcuMyAxODguOCwxNzkuOUMyMjkuMywxOTAuNSAyNDIuNywxOTYuMiAyNjAuOSwyMTAuNUMyNzYuNiwyMjIuOSAyODYuMSwyMzkuNCAyOTAuNiwyNjIuOEMyOTEuMywyNjYuMyAyOTIuNywyNjUuNCAyOTQuMywyNjAuMlpNMzA1LjgsMjQyLjVDMzA3LjUsMjM4LjEgMzEwLjUsMjI3LjUgMzEyLjUsMjE5LjBDMzI1LjUsMTY0LjEgMzMzLjksMTUwLjMgMzY5LjQsMTI2LjFDMzc3LjksMTIwLjQgMzgyLjEsMTE2LjIgMzc5LjgsMTE2LjBDMzY5LjUsMTE0LjggMzMzLjAsMTE1LjIgMzI2LjUsMTE2LjRDMzAzLjEsMTIxLjAgMjg5LjgsMTM0LjQgMjgwLjAsMTYzLjBMMjc3LjgsMTY5LjVMMjg0LjMsMTc2LjNDMjkxLjUsMTgzLjggMjk3LjksMTk1LjMgMzAwLjgsMjA2LjBDMzAyLjYsMjEzLjAgMzAzLjMsMjQyLjAgMzAxLjcsMjQ5LjBDMzAwLjUsMjU0LjQgMzAyLjQsMjUxLjQgMzA1LjgsMjQyLjVaIi8+PC9zdmc+Cg==" width="22" height="40" alt=""><span>LELEKA NAILS</span></a>
 <nav class="nav m-hide" aria-label="Основна навігація">
-<a href="#services">Послуги</a><a href="#masters">Майстри</a><a href="#info">Інформація</a><a href="#booking">Запис</a><a href="#contacts">Контакти</a>
+<a href="#services">Послуги</a><a href="#masters">Майстри</a><a href="#info">Правила</a><a href="#booking">Запис</a><a href="#contacts">Контакти</a>
 </nav>
 <a class="btn btn-dark btn--head" href="#booking" data-booking><span class="bl-def">Записатися</span><span class="bl-sel bl-full">Записатися на обране</span><span class="bl-sel bl-short">Записатися · <b data-chosen-n>0</b></span></a>
 </header>
@@ -485,17 +477,17 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
 </div>
 </div>
 </div>
-<div class="hero-note m-hide"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#587384" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg><span>Працюємо виключно безпечними матеріалами</span></div>
 </section>
 
 <!-- TRUST -->
-<section class="trust" aria-label="Чому нам довіряють">
+<section class="trust" aria-label="Наш підхід до роботи">
 <ul class="trust-list">
-<li class="trust-item"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#587384" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg><span>Безпека та стерильність</span></li>
-<li class="trust-item"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#587384" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14zM5 19c3-4 6-6 10-8"/></svg><span>Безпечні матеріали</span></li>
-<li class="trust-item"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#587384" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4l8 4-8 4-8-4 8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg><span>Послуга в 4 руки</span></li>
-<li class="trust-item"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#587384" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>Запис онлайн за хвилину</span></li>
-<li class="trust-item"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#587384" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11l8-6.5 8 6.5M6 10v9h12v-9"/><path d="M12 16.2s-2.6-1.6-2.6-3.4a1.5 1.5 0 0 1 2.6-1 1.5 1.5 0 0 1 2.6 1c0 1.8-2.6 3.4-2.6 3.4z"/></svg><span>Затишок, як удома</span></li>
+<li class="trust-item"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#587384" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15 10.4"/></svg><div class="trust-txt"><h3 class="trust-t">Безпека</h3><p class="trust-p">Усі інструменти проходять повний цикл стерилізації. Дотримуємося санітарних норм у кожній процедурі.</p></div></li>
+<li class="trust-item"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#587384" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14zM5 19c3-4 6-6 10-8"/></svg><div class="trust-txt"><h3 class="trust-t">Якість матеріалів</h3><p class="trust-p">Не працюємо базами. Зміцнення вже входить у вартість кожного манікюру. Працюємо виключно високоякісними й безпечними матеріалами.</p></div></li>
+<li class="trust-item"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#587384" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 4h11l3 5-8.5 11L3.5 9z"/><path d="M3.5 9h17M9.5 4L8 9l4 11 4-11-1.5-5"/></svg><div class="trust-txt"><h3 class="trust-t">Результат</h3><p class="trust-p">Гарантуємо міцність, тонкість і збереження архітектури нігтя; відсутність тріщин і сколів; цілі кути понад 4 тижні.</p></div></li>
+<li class="trust-item"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#587384" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4l8 4-8 4-8-4 8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg><div class="trust-txt"><h3 class="trust-t">Послуга в 4 руки</h3><p class="trust-p">Двоє майстрів працюють одночасно: повноцінні комплекси манікюру і педикюру за 1,5 години.</p></div></li>
+<li class="trust-item"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#587384" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><div class="trust-txt"><h3 class="trust-t">Запис онлайн за хвилину</h3><p class="trust-p">Оберіть послуги та зручний час у кілька кліків: без дзвінків і переписок.</p></div></li>
+<li class="trust-item"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#587384" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2M12 3.5v2"/></svg><div class="trust-txt"><h3 class="trust-t">Сервіс та зручності</h3><p class="trust-p">Кава, чай, солодощі, пледи й зарядні пристрої. Комфортний новий бізнес-центр із цілодобовою парковкою під охороною, перша година безкоштовна.</p></div></li>
 </ul>
 </section>
 
@@ -529,7 +521,7 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
 <li class="svc" data-id="s1" data-name="Комплекс зі зміцненням">
 <div class="svc-top"><span class="svc-num sf">01</span><span class="svc-cat">Манікюр</span></div>
 <h3 class="svc-title">Комплекс зі зміцненням</h3>
-<p class="svc-desc">Зняття, чистка, укріплення та покриття.</p>
+<p class="svc-desc">Зняття, чистка, зміцнення та покриття.</p>
 <dl class="svc-tiers"><div><dt>Молодший майстер</dt><dd class="sf">750 ₴</dd></div><div><dt>Топ-майстер</dt><dd class="sf">950 ₴</dd></div></dl>
 <div class="svc-foot"><span class="svc-price sf" data-price>від 750 ₴</span>
 <button type="button" class="svc-btn" aria-pressed="false" aria-label="Обрати: Комплекс зі зміцненням"><span class="svc-btn-label">Обрати</span></button></div>
@@ -666,12 +658,10 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
 <div class="wrap info-inner">
 <div class="sec-head info-head" style="max-width:720px">
 <svg class="info-bird" viewBox="0 0 401 735" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M6.3,727.4C5.6,725.4 7.6,724.0 11.5,724.0C24.2,723.8 39.9,714.5 47.5,702.5C54.2,691.9 55.4,687.1 55.4,670.5C55.3,640.9 49.6,618.1 23.6,544.5C-5.1,463.4 1.5,408.7 45.2,366.5C71.5,340.9 99.4,328.3 139.0,324.1C144.2,323.5 160.4,322.6 175.0,322.0C227.3,320.0 245.8,316.9 265.2,306.8C289.6,294.2 289.7,276.9 265.4,249.4C250.6,232.6 230.8,219.7 194.0,203.0C162.9,188.9 149.2,181.0 139.0,171.5C136.0,168.6 130.9,164.8 127.7,163.0C87.4,140.4 60.7,83.9 69.6,40.4C72.8,24.9 81.9,5.5 85.8,6.2C87.3,6.5 87.5,8.4 87.6,23.5C88.0,85.8 121.9,127.5 188.5,147.7C200.0,151.1 210.6,153.4 235.0,157.5C253.3,160.6 265.1,163.5 272.1,166.4C273.3,166.9 274.6,164.6 278.4,155.0C286.2,135.5 295.1,124.5 308.3,118.1C320.5,112.1 324.1,111.6 352.0,111.4C366.0,111.4 381.5,111.0 386.3,110.6C395.2,109.8 395.2,109.8 394.8,112.2C394.6,113.8 392.2,116.0 387.0,119.5C355.8,140.2 343.1,151.4 334.7,165.8C327.9,177.4 325.7,183.3 321.1,202.6C311.5,242.2 308.8,250.4 302.0,260.0C296.7,267.4 293.0,275.3 287.5,291.1C281.0,310.0 275.7,318.6 261.7,332.9C247.4,347.6 233.5,357.2 207.8,370.1C182.0,383.1 168.4,392.6 151.9,409.6C121.5,441.1 97.0,489.5 88.8,534.5C87.9,539.5 87.5,555.1 87.5,589.0C87.5,640.3 87.2,644.3 81.5,665.8C74.4,692.5 58.1,712.8 35.6,723.0C23.2,728.6 7.7,731.0 6.3,727.4ZM56.1,703.3C78.2,680.0 85.9,646.7 83.1,586.0C81.9,560.2 82.5,545.8 85.6,529.0C94.6,479.6 128.0,421.3 163.7,392.5C167.1,389.8 169.7,387.4 169.6,387.2C168.8,386.5 143.0,400.1 134.2,405.9C123.5,412.9 109.1,426.4 102.1,435.9C82.0,462.9 65.1,507.5 54.3,561.5C50.8,578.8 51.7,611.8 56.4,638.0C63.0,675.3 61.2,692.0 49.1,707.9C45.0,713.3 49.3,710.4 56.1,703.3ZM52.5,549.0C63.2,497.5 83.2,450.0 104.6,426.0C121.2,407.2 142.9,393.4 179.5,378.0C221.0,360.7 241.1,348.2 260.3,328.1C269.8,318.1 272.3,313.8 263.8,322.0C248.2,337.1 227.4,346.8 193.8,354.6C173.9,359.2 163.2,362.2 153.4,366.0C101.9,385.6 58.9,432.8 44.7,485.0C40.5,500.5 40.2,528.4 43.8,559.0C46.7,583.2 47.0,583.9 48.6,571.5C49.3,566.0 51.1,555.9 52.5,549.0ZM39.9,561.9C36.9,537.5 36.3,506.4 38.4,494.0C45.9,451.0 76.6,406.7 117.5,379.7C137.2,366.8 152.8,360.5 186.7,352.0C229.9,341.3 244.9,334.4 261.8,318.0C268.4,311.5 269.2,309.8 264.3,312.3C248.8,320.3 223.5,324.2 176.6,326.0C146.3,327.2 135.1,328.2 120.2,331.1C64.8,342.1 19.9,386.1 12.1,437.4C7.0,470.5 11.7,497.8 32.9,558.0C42.8,586.0 42.8,586.0 39.9,561.9ZM286.5,264.8C284.1,246.1 274.1,227.1 260.8,215.8C243.6,201.3 227.6,194.4 184.9,183.1C170.4,179.3 156.6,175.4 154.2,174.6C151.9,173.8 150.0,173.5 150.0,174.0C150.0,176.8 164.6,184.7 203.0,202.5C244.3,221.7 268.9,241.0 282.0,264.2C286.0,271.5 287.4,271.6 286.5,264.8ZM294.3,260.2C295.8,255.7 296.1,254.2 297.6,246.0C298.8,239.1 298.1,215.4 296.5,208.4C294.0,197.6 287.7,185.5 281.1,178.9C271.4,169.2 264.0,166.6 230.0,161.0C188.7,154.1 160.1,144.2 136.1,128.3C105.0,107.7 85.1,71.2 83.3,31.2C82.6,16.7 81.7,16.2 77.7,27.7C64.8,65.5 76.5,109.9 107.8,141.8C126.1,160.5 140.6,167.3 188.8,179.9C229.3,190.5 242.7,196.2 260.9,210.5C276.6,222.9 286.1,239.4 290.6,262.8C291.3,266.3 292.7,265.4 294.3,260.2ZM305.8,242.5C307.5,238.1 310.5,227.5 312.5,219.0C325.5,164.1 333.9,150.3 369.4,126.1C377.9,120.4 382.1,116.2 379.8,116.0C369.5,114.8 333.0,115.2 326.5,116.4C303.1,121.0 289.8,134.4 280.0,163.0L277.8,169.5L284.3,176.3C291.5,183.8 297.9,195.3 300.8,206.0C302.6,213.0 303.3,242.0 301.7,249.0C300.5,254.4 302.4,251.4 305.8,242.5Z"/></svg>
-<div class="eyebrow">ІНФОРМАЦІЯ</div>
-<h2 id="info-title">Усе, що <em>варто знати</em></h2>
+<div class="eyebrow">ПЕРЕД ВІЗИТОМ</div>
+<h2 id="info-title">Правила <em>запису</em></h2>
 </div>
-<div class="info-group"><h3 class="info-h">Наш підхід до роботи</h3><ul class="info-cards"><li class="info-card"><span class="info-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#587384" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l7 2.5v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15 10.4"/></svg></span><h4 class="info-t">Безпека</h4><p class="info-p">Усі інструменти проходять повний цикл стерилізації. Дотримуємося санітарних норм у кожній процедурі.</p></li><li class="info-card"><span class="info-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#587384" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14zM5 19c3-4 6-6 10-8"/></svg></span><h4 class="info-t">Якість матеріалів</h4><p class="info-p">Не працюємо базами. Укріплення вже входить у вартість кожного манікюру. Працюємо виключно високоякісними й безпечними матеріалами.</p></li><li class="info-card"><span class="info-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#587384" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 4h11l3 5-8.5 11L3.5 9z"/><path d="M3.5 9h17M9.5 4L8 9l4 11 4-11-1.5-5"/></svg></span><h4 class="info-t">Результат</h4><p class="info-p">Гарантуємо міцність, тонкість і збереження архітектури нігтя; відсутність тріщин і сколів; цілі кути понад 4 тижні.</p></li></ul></div>
-<div class="info-group"><h3 class="info-h">Сервіс та зручності</h3><ul class="info-cards"><li class="info-card"><span class="info-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#587384" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2M12 3.5v2"/></svg></span><h4 class="info-t">Смаколики</h4><p class="info-p">Кава, чай, солодощі та пледи.</p></li><li class="info-card"><span class="info-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#587384" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12.7 7.5l-2 3.2h3l-2 3.2M11 18h2"/></svg></span><h4 class="info-t">Зарядні пристрої</h4><p class="info-p">Для всіх типів гаджетів.</p></li><li class="info-card"><span class="info-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#587384" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><h4 class="info-t">Зручна локація</h4><p class="info-p">Комфортний новий бізнес-центр. Цілодобова парковка під охороною, перша година безкоштовна.</p></li></ul></div>
-<div class="info-group info-group--rules"><h3 class="info-h">Правила запису</h3><ul class="info-cards"><li class="info-card"><span class="info-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#587384" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c.8 1.5 2 2.2 3.5 2.2s2.7-.7 3.5-2.2M9.3 9.8h.01M14.7 9.8h.01"/></svg></span><h4 class="info-t">Візит з дітьми</h4><p class="info-p">Просимо попереджати про візит з дітьми завчасу. Є інтерактивні дитячі ігри.</p></li><li class="info-card"><span class="info-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#587384" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M10 13.5l4 4M14 13.5l-4 4"/></svg></span><h4 class="info-t">Скасування запису</h4><p class="info-p">У разі систематичних скасувань запис здійснюється виключно за передоплатою.</p></li><li class="info-card"><span class="info-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#587384" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><h4 class="info-t">Розклад та доплати</h4><p class="info-p">Молодші майстри працюють пн–сб з 8:00, на 18:00 крайній запис. Топ-майстер у вихідні та після 18:00: доплата 200 грн.</p></li></ul></div>
+<ul class="info-cards"><li class="info-card"><span class="info-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#587384" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c.8 1.5 2 2.2 3.5 2.2s2.7-.7 3.5-2.2M9.3 9.8h.01M14.7 9.8h.01"/></svg></span><h3 class="info-t">Візит з дітьми</h3><p class="info-p">Просимо попереджати про візит з дітьми заздалегідь. У нас є інтерактивні дитячі ігри.</p></li><li class="info-card"><span class="info-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#587384" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M10 13.5l4 4M14 13.5l-4 4"/></svg></span><h3 class="info-t">Скасування запису</h3><p class="info-p">Якщо запис скасовується систематично, надалі записуємо лише за передоплатою.</p></li><li class="info-card"><span class="info-ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#587384" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><h3 class="info-t">Розклад та доплати</h3><p class="info-p">Працюємо з понеділка по суботу з 8:00, останній запис — на 18:00. До топ-майстра можна записатися й у вихідні та після 18:00 — з доплатою 200 грн.</p></li></ul>
 </div>
 </section>
 
