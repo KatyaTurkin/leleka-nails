@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Тест запису</title>
+<style>
+body{font:17px/1.4 -apple-system,system-ui,sans-serif;margin:0;padding:20px;background:#f4f1ec;color:#222}
+button.t{display:block;width:100%;margin:10px 0;padding:16px;font-size:17px;border-radius:12px;border:1px solid #889;background:#fff;text-align:left}
+small{color:#666;display:block;font-size:13px;margin-top:4px}
+dialog,#ov{margin:0 0 0 auto;padding:0;border:0;width:100%;height:100%;max-width:100%;max-height:none;background:#fff}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+#ov{position:fixed;inset:0;z-index:99;display:none}
+.x{position:absolute;top:8px;right:12px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:#dde6ea;font-size:22px}
+.bar{position:absolute;left:0;right:0;top:0;height:52px;background:#fff;border-bottom:1px solid #ddd;z-index:4}
+iframe{position:absolute;left:0;top:52px;width:100%;height:calc(100% - 52px);border:0;background:#fff}
+</style></head><body>
+<h2>Тест вікна запису (iPhone)</h2>
+<p>Натискай кнопки по черзі. Після кожної напиши мені: <b>працює</b> (бачиш форму) чи <b>висить</b> (темніє або біло, далі нічого). Закрити вікно: хрестик вгорі справа. Якщо висить, закрий сторінку і відкрий знову.</p>
+<button class="t" id="bA">A. Вікно (dialog), форму вантажимо після відкриття<small>deep-адреса</small></button>
+<button class="t" id="bB">B. Вікно (dialog): спершу звичайна форма, потім перехід на адресу з послугою<small>root → deep</small></button>
+<button class="t" id="bC">C. Без dialog: звичайний шар поверх сторінки<small>deep-адреса</small></button>
+<button class="t" id="bD">D. Без dialog + обмеження iframe (sandbox)<small>deep-адреса</small></button>
+<button class="t" id="bE">E. Те, що зараз на сайті: форма вантажиться заздалегідь у прихованому вікні<small>контроль, тут має висіти</small></button>
+<dialog id="dlg"><div class="bar"></div><button class="x" id="dx">×</button><div id="dh"></div></dialog>
+<div id="ov"><div class="bar"></div><button class="x" id="ox">×</button><div id="oh"></div></div>
+<script>
+var ROOT='https://b1493891.alteg.io/', DEEP='https://b1493891.alteg.io/company/1418177/personal/select-master?o=s14056794';
+var dlg=document.getElementById('dlg'), dh=document.getElementById('dh'), ov=document.getElementById('ov'), oh=document.getElementById('oh');
+function mk(src,sb){var f=document.createElement('iframe'); if(sb) f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox'); if(src) f.src=src; return f;}
+function openD(){ dh.innerHTML=''; dlg.showModal(); }
+function openO(){ oh.innerHTML=''; ov.style.display='block'; }
+document.getElementById('dx').onclick=function(){dlg.close(); dh.innerHTML='';};
+document.getElementById('ox').onclick=function(){ov.style.display='none'; oh.innerHTML='';};
+document.getElementById('bA').onclick=function(){openD(); dh.appendChild(mk(DEEP));};
+document.getElementById('bB').onclick=function(){openD(); var f=mk(ROOT); dh.appendChild(f); var n=0; f.addEventListener('load',function(){ if(n++===0) f.src=DEEP; });};
+document.getElementById('bC').onclick=function(){openO(); oh.appendChild(mk(DEEP));};
+document.getElementById('bD').onclick=function(){openO(); oh.appendChild(mk(DEEP,true));};
+// E: прихований iframe створюється заздалегідь (як на сайті: при торканні), вікно відкривається потім
+var pre=null;
+document.getElementById('bE').addEventListener('touchstart',function(){ if(!pre){pre=mk(DEEP); dh.innerHTML=''; dh.appendChild(pre);} },{passive:true});
+document.getElementById('bE').onclick=function(){ if(!pre){pre=mk(DEEP); dh.innerHTML=''; dh.appendChild(pre);} dlg.showModal(); };
+</script></body></html>
