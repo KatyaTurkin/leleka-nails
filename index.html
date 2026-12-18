@@ -127,6 +127,7 @@ html{scroll-padding-top:92px}
 .services-inner{position:relative;z-index:1;padding-top:64px;padding-bottom:120px}
 .svc-grid{overflow-anchor:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:20px}
 .svc{display:flex;flex-direction:column;gap:18px;padding:32px;border-radius:32px;border:1px solid transparent;background:var(--blue-pale);transition:background .2s ease,border-color .2s ease}
+@media (hover:hover){.svc:not(.is-on):hover{background:var(--blue-light);border-color:rgba(143,166,182,.7)}}
 .svc.is-on{background:var(--blue-mid);border-color:var(--blue-mid);color:var(--milk)}
 .svc.is-on .svc-num,.svc.is-on .svc-desc,.svc.is-on .svc-tiers dt{color:rgba(248,246,242,.8)}
 .svc.is-on .svc-cat{color:var(--blue-light)}
