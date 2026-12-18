@@ -693,7 +693,7 @@ if(q?q[1]==='scroll':(app&&!ig))h.classList.add('in-app');})();
 <li class="svc svc--feat" data-id="s9" data-name="Послуга в 4 руки">
 <div class="svc-top"><span class="svc-num sf">09</span><span class="svc-cat">Разом</span></div>
 <h3 class="svc-title">Послуга в 4 руки</h3>
-<p class="svc-desc">Двоє майстрів працюють одночасно: зняття, чистка, зміцнення й покриття на руках і ногах за 1,5 години. Френч чи дизайн додаються окремо, нарощування рахується окремо.</p>
+<p class="svc-desc">Двоє майстрів працюють одночасно: зняття, чистка, зміцнення й покриття на руках і ногах за 1,5 години. Якщо потрібен френч, дизайн чи нарощування, залиште про це коментар під час бронювання (вартість рахується окремо).</p>
 
 <div class="svc-foot"><span class="svc-price sf" data-price>1800 ₴</span>
 <button type="button" class="svc-btn" aria-pressed="false" aria-label="Обрати: Послуга в 4 руки"><span class="svc-btn-label">Обрати</span></button></div>
@@ -867,6 +867,20 @@ if(q?q[1]==='scroll':(app&&!ig))h.classList.add('in-app');})();
     // Коли буде віджет: або вкажіть URL (відкриється в новій вкладці),
     // або замініть тіло функції openBooking() на виклик скрипта віджета.
     BOOKING_URL: 'https://b1493891.alteg.io/',   // форма онлайн-запису Altegio (Leleka Nails)
+    // Форма з уже вибраними послугами: ?o=s<ID>s<ID>… (майстра клієнт обирає у формі першим кроком).
+    // Ключ — data-id картки на сайті, значення — ID послуги в Altegio.
+    BOOKING_BASE: 'https://b1493891.alteg.io/company/1418177/personal/select-master',
+    SERVICE_IDS: {
+      s1: '14056743',   // Комплексний манікюр
+      s2: '14056794',   // Гігієнічний манікюр
+      s3: '14056795',   // Манікюр з нарощуванням
+      s4: '14056796',   // Френч / дизайн на руки (доплата)
+      s5: '14056797',   // Комплексний педикюр
+      s6: '14056799',   // Гігієнічний педикюр + стопи
+      s7: '14056800',   // Гігієнічний педикюр
+      s8: '14056801',   // Френч / дизайн на ноги (доплата)
+      s9: '14056853ss59925ss59926'   // Послуга в 4 руки (комплекс; після переробки на звичайну послугу — замінити на її ID)
+    },
     // Назви майстрів для підсумку у вікні запису (оновіть разом із розміткою)
     MASTERS: { any: 'Без різниці' }
   };
@@ -951,7 +965,7 @@ if(q?q[1]==='scroll':(app&&!ig))h.classList.add('in-app');})();
  "Зняття, чистка пальчиків і стоп, покриття звичайним прозорим лаком за бажанням.": "Removal, cleaning of toes and feet, and optional clear polish.",
  "Гігієнічний педикюр": "Hygienic pedicure",
  "Зняття, чистка пальчиків, покриття звичайним прозорим лаком за бажанням.": "Removal, toe cleaning and optional clear polish.",
- "Двоє майстрів працюють одночасно: зняття, чистка, зміцнення й покриття на руках і ногах за 1,5 години. Френч чи дизайн додаються окремо, нарощування рахується окремо.": "Two masters work at the same time: removal, cleaning, strengthening and polish for hands and feet in 1.5 hours. French or designs are added separately; extensions are priced separately.",
+ "Двоє майстрів працюють одночасно: зняття, чистка, зміцнення й покриття на руках і ногах за 1,5 години. Якщо потрібен френч, дизайн чи нарощування, залиште про це коментар під час бронювання (вартість рахується окремо).": "Two masters work at the same time: removal, cleaning, strengthening and polish for hands and feet in 1.5 hours. If you want French, nail art or extensions, leave a comment when you book (priced separately).",
  "МАЙСТРИ": "MASTERS",
  "Троє,": "Three people",
  "кому ви довірите": "you can trust",
@@ -1202,7 +1216,13 @@ if(q?q[1]==='scroll':(app&&!ig))h.classList.add('in-app');})();
 
   cards.forEach(function (c) {
     $('.svc-btn', c).addEventListener('click', function () {
-      selected[c.dataset.id] = !selected[c.dataset.id];
+      var id = c.dataset.id, turnOn = !selected[id];
+      // «Послуга в 4 руки» — комплекс в Altegio: онлайн його не можна поєднати з іншими послугами
+      if (turnOn) {
+        if (id === 's9') selected = {};
+        else delete selected.s9;
+      }
+      selected[id] = turnOn;
       renderServices();
     });
   });
@@ -1223,10 +1243,19 @@ if(q?q[1]==='scroll':(app&&!ig))h.classList.add('in-app');})();
   }
 
   var frame = $('[data-frame]', panel);
+  // адреса форми: з обраними на сайті послугами або загальна
+  function bookingUrl() {
+    var ids = cards.filter(function (c) { return selected[c.dataset.id] && CONFIG.SERVICE_IDS[c.dataset.id]; })
+      .map(function (c) { return 's' + CONFIG.SERVICE_IDS[c.dataset.id]; });
+    return ids.length ? CONFIG.BOOKING_BASE + '?o=' + ids.join('') : CONFIG.BOOKING_URL;
+  }
   function loadFrame() {
-    if (!frame || frame.getAttribute('src')) return;
-    frame.addEventListener('load', function () { frame.classList.add('is-ready'); });
-    frame.setAttribute('src', CONFIG.BOOKING_URL);
+    if (!frame) return;
+    var url = bookingUrl();
+    if (frame.getAttribute('src') === url) return;
+    frame.classList.remove('is-ready');
+    frame.addEventListener('load', function onLoad() { frame.classList.add('is-ready'); frame.removeEventListener('load', onLoad); });
+    frame.setAttribute('src', url);
   }
   // Підвантажуємо форму завчасно: при наведенні / дотику до будь-якої кнопки запису
   ['pointerenter', 'touchstart', 'focusin'].forEach(function (ev) {
