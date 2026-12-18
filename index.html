@@ -1262,28 +1262,28 @@ if(q?q[1]==='scroll':(app&&!ig))h.classList.add('in-app');})();
     document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('[data-booking]')) loadFrame(); }, { passive: true, capture: true });
   });
 
+  // iPhone: якщо вікно відкрити, коли сторінка прокручена вниз, Safari і Telegram не малюють його (екран лише темніє).
+  // Тому на телефоні, де вікно й так закриває весь екран, перед відкриттям повертаємось на початок сторінки,
+  // а після закриття вертаємо те саме місце.
+  var savedY = 0;
   function openBooking() {
     loadFrame();
     document.documentElement.classList.add('panel-lock');
+    savedY = window.scrollY;   // після закриття вікна повертаємо користувача на те саме місце
+    if (document.documentElement.classList.contains('ios') && window.innerWidth < 540) window.scrollTo(0, 0);
     if (typeof panel.showModal === 'function') {
       if (!panel.open) panel.showModal();
     } else {
       panel.setAttribute('open', '');
     }
   }
-  panel.addEventListener('close', function () { document.documentElement.classList.remove('panel-lock'); });
+  panel.addEventListener('close', function () { document.documentElement.classList.remove('panel-lock'); if (savedY) { window.scrollTo(0, savedY); savedY = 0; } });
   window.openBooking = openBooking; // для зручності підключення віджета
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-booking]');
     if (!t) return;
     e.preventDefault();
-    // iPhone/iPad: форма з обраними послугами всередині вікна зависає (перевірено у Safari та Telegram),
-    // тому з вибором відкриваємо її окремою сторінкою; без вибору — як раніше, у вікні збоку
-    if (root.classList.contains('ios') && bookingUrl() !== CONFIG.BOOKING_URL) {
-      window.location.href = bookingUrl();
-      return;
-    }
     openBooking({ services: chosenNames(), master: t.dataset.master || 'any' });
   });
 
