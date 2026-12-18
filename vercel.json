@@ -1,7 +1,7 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
+      "src": "/",
       "has": [
         {
           "type": "header",
@@ -9,7 +9,8 @@
           "value": ".*(TelegramBot|facebookexternalhit|Facebot|Twitterbot|WhatsApp|Slackbot|LinkedInBot|Discordbot|Viber).*"
         }
       ],
-      "destination": "/preview.html"
-    }
+      "dest": "/preview.html"
+    },
+    { "handle": "filesystem" }
   ]
 }
