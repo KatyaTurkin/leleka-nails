@@ -307,10 +307,12 @@ html{scroll-padding-top:92px}
 .panel-inner{position:relative;display:flex;flex-direction:column;gap:20px;padding:72px 36px 36px}
 .panel h2{font-size:40px;line-height:1.1}
 .panel--booking{width:min(480px,100%);max-width:100%;overflow:hidden;position:relative}
-.panel--booking .panel-x{top:14px;right:auto;left:14px;z-index:3;background:rgba(255,255,255,.92);border-color:transparent;box-shadow:0 2px 10px rgba(56,63,70,.18)}
-.panel-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:var(--ink-3);font-size:16px}
+.panel--booking::before{content:"";position:absolute;left:0;right:0;top:0;height:52px;background:#fff;border-bottom:1px solid var(--sand-line);z-index:2}
+.panel--booking .panel-x{top:8px;right:12px;left:auto;width:36px;height:36px;z-index:3;background:var(--blue-pale);border-color:transparent;box-shadow:none;color:var(--ink)}
+.panel--booking .panel-x svg{width:18px;height:18px}
+.panel-load{position:absolute;inset:52px 0 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:var(--ink-3);font-size:16px}
 .panel-load a{font-size:14px;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px}
-.panel-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;transition:opacity .25s ease}
+.panel-frame{position:absolute;top:52px;left:0;width:100%;height:calc(100% - 52px);border:0;background:#fff;opacity:0;transition:opacity .25s ease}
 .panel-frame.is-ready{opacity:1}
 html.panel-lock{overflow:hidden}
 .panel-note{font-size:16px;line-height:1.6;color:var(--ink-3)}
