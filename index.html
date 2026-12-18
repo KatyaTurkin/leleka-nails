@@ -488,9 +488,12 @@ body:has(dialog[open]){overflow:hidden}
 {"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Лелека Нейлс","address":{"@type":"PostalAddress","streetAddress":"Набережна 4 (River Park)","addressLocality":"Луцьк","addressCountry":"UA"},"telephone":"+380508407688","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"18:00"},"sameAs":["https://instagram.com/leleka.nails.studio"]}
 </script>
 <script>
-/* Вбудовані браузери (Telegram, Instagram, Facebook…): там липка шапка зміщується відносно екрана, тому в них шапка прокручується разом зі сторінкою */
+/* Вбудовані браузери (Telegram, Instagram, Facebook…): там липка шапка зміщується відносно екрана, тому в них шапка прокручується разом зі сторінкою.
+   Для перевірки на телефоні: ?hdr=sticky (завжди липка) або ?hdr=scroll (завжди прокручується) */
 (function(){var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari\//.test(u)))document.documentElement.classList.add('in-app');})();
+var q=/[?&]hdr=(sticky|scroll)/.exec(location.search);
+var app=/Telegram|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|Viber|Snapchat|musical_ly|Bytedance|TikTok|LinkedInApp|Twitter|Pinterest|GSA\/|; wv\)/i.test(u)||(ios&&!/Safari\//.test(u));
+if(q?q[1]==='scroll':app)document.documentElement.classList.add('in-app');})();
 </script>
 </head>
 <body id="top">
@@ -594,23 +597,23 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
 <li class="svc" data-id="s3" data-name="Нарощування">
 <div class="svc-top"><span class="svc-num sf">03</span><span class="svc-cat">Манікюр</span></div>
 <h3 class="svc-title">Нарощування</h3>
-<p class="svc-desc">Ціна залежить від довжини.</p>
+<p class="svc-desc">Зняття, чистка, зміцнення та покриття вже входять разом із нарощуванням. Ціна залежить від довжини.</p>
 <dl class="svc-tiers"><div><dt>Молодший майстер</dt><dd class="sf">900–1000 ₴</dd></div><div><dt>Топ-майстер</dt><dd class="sf">1000–1200 ₴</dd></div></dl>
 <div class="svc-foot"><span class="svc-price sf" data-price>від 900 ₴</span>
 <button type="button" class="svc-btn" aria-pressed="false" aria-label="Обрати: Нарощування"><span class="svc-btn-label">Обрати</span></button></div>
 </li>
-<li class="svc" data-id="s4" data-name="Френч / складні дизайни">
+<li class="svc" data-id="s4" data-name="Френч / дизайн на руки">
 <div class="svc-top"><span class="svc-num sf">04</span><span class="svc-cat">Манікюр</span></div>
-<h3 class="svc-title">Френч / складні дизайни</h3>
+<h3 class="svc-title">Френч / дизайн на руки</h3>
 <p class="svc-desc">Доплата до манікюру: від класичного френчу до авторських малюнків.</p>
 <dl class="svc-tiers"><div><dt>Молодший майстер</dt><dd class="sf">+100 ₴</dd></div><div><dt>Топ-майстер</dt><dd class="sf">+100 ₴</dd></div></dl>
 <div class="svc-foot"><span class="svc-price sf" data-price>+100 ₴</span>
-<button type="button" class="svc-btn" aria-pressed="false" aria-label="Обрати: Френч / складні дизайни"><span class="svc-btn-label">Обрати</span></button></div>
+<button type="button" class="svc-btn" aria-pressed="false" aria-label="Обрати: Френч / дизайн на руки"><span class="svc-btn-label">Обрати</span></button></div>
 </li>
 <li class="svc" data-id="s5" data-name="Повноцінний педикюр">
 <div class="svc-top"><span class="svc-num sf">05</span><span class="svc-cat">Педикюр</span></div>
 <h3 class="svc-title">Повноцінний педикюр</h3>
-<p class="svc-desc">Пальчики, покриття, стопи.</p>
+<p class="svc-desc">Зняття, чистка пальчиків і стоп, покриття.</p>
 <dl class="svc-tiers"><div><dt>Молодший майстер</dt><dd class="sf">850 ₴</dd></div><div><dt>Топ-майстер</dt><dd class="sf">950 ₴</dd></div></dl>
 <div class="svc-foot"><span class="svc-price sf" data-price>від 850 ₴</span>
 <button type="button" class="svc-btn" aria-pressed="false" aria-label="Обрати: Повноцінний педикюр"><span class="svc-btn-label">Обрати</span></button></div>
@@ -618,7 +621,7 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
 <li class="svc" data-id="s6" data-name="Гігієнічний педикюр + стопи">
 <div class="svc-top"><span class="svc-num sf">06</span><span class="svc-cat">Педикюр</span></div>
 <h3 class="svc-title">Гігієнічний педикюр + стопи</h3>
-<p class="svc-desc">Гігієнічна чистка та догляд за пальчиками і стопами.</p>
+<p class="svc-desc">Зняття, чистка пальчиків і стоп, покриття звичайним прозорим лаком за бажанням.</p>
 <dl class="svc-tiers"><div><dt>Молодший майстер</dt><dd class="sf">700 ₴</dd></div><div><dt>Топ-майстер</dt><dd class="sf">700 ₴</dd></div></dl>
 <div class="svc-foot"><span class="svc-price sf" data-price>700 ₴</span>
 <button type="button" class="svc-btn" aria-pressed="false" aria-label="Обрати: Гігієнічний педикюр + стопи"><span class="svc-btn-label">Обрати</span></button></div>
@@ -626,23 +629,23 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
 <li class="svc" data-id="s7" data-name="Чистка пальчиків">
 <div class="svc-top"><span class="svc-num sf">07</span><span class="svc-cat">Педикюр</span></div>
 <h3 class="svc-title">Чистка пальчиків</h3>
-<p class="svc-desc">Швидкий догляд за пальчиками.</p>
+<p class="svc-desc">Зняття, чистка пальчиків, покриття звичайним прозорим лаком за бажанням.</p>
 <dl class="svc-tiers"><div><dt>Молодший майстер</dt><dd class="sf">500 ₴</dd></div><div><dt>Топ-майстер</dt><dd class="sf">600 ₴</dd></div></dl>
 <div class="svc-foot"><span class="svc-price sf" data-price>від 500 ₴</span>
 <button type="button" class="svc-btn" aria-pressed="false" aria-label="Обрати: Чистка пальчиків"><span class="svc-btn-label">Обрати</span></button></div>
 </li>
-<li class="svc" data-id="s8" data-name="Скрабування / пілінг / маска">
+<li class="svc" data-id="s8" data-name="Френч / дизайн на ноги">
 <div class="svc-top"><span class="svc-num sf">08</span><span class="svc-cat">Педикюр</span></div>
-<h3 class="svc-title">Скрабування / пілінг / маска</h3>
-<p class="svc-desc">Доплата до педикюру.</p>
+<h3 class="svc-title">Френч / дизайн на ноги</h3>
+<p class="svc-desc">Доплата до педикюру: від класичного френчу до авторських малюнків.</p>
 <dl class="svc-tiers"><div><dt>Молодший майстер</dt><dd class="sf">+100 ₴</dd></div><div><dt>Топ-майстер</dt><dd class="sf">+100 ₴</dd></div></dl>
 <div class="svc-foot"><span class="svc-price sf" data-price>+100 ₴</span>
-<button type="button" class="svc-btn" aria-pressed="false" aria-label="Обрати: Скрабування / пілінг / маска"><span class="svc-btn-label">Обрати</span></button></div>
+<button type="button" class="svc-btn" aria-pressed="false" aria-label="Обрати: Френч / дизайн на ноги"><span class="svc-btn-label">Обрати</span></button></div>
 </li>
 <li class="svc" data-id="s9" data-name="Послуга в 4 руки">
 <div class="svc-top"><span class="svc-num sf">09</span><span class="svc-cat">Разом</span></div>
 <h3 class="svc-title">Послуга в 4 руки</h3>
-<p class="svc-desc">Двоє майстрів працюють одночасно: повноцінні комплекси манікюру і педикюру за 1,5 години.</p>
+<p class="svc-desc">Двоє майстрів працюють одночасно: зняття, чистка, зміцнення й покриття на руках і ногах за 1,5 години. Френч чи дизайн додаються окремо, нарощування рахується окремо.</p>
 
 <div class="svc-foot"><span class="svc-price sf" data-price>1800 ₴</span>
 <button type="button" class="svc-btn" aria-pressed="false" aria-label="Обрати: Послуга в 4 руки"><span class="svc-btn-label">Обрати</span></button></div>
@@ -892,18 +895,19 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
  "Обрано ✓": "Selected ✓",
  "Гігієнічний манікюр": "Hygienic manicure",
  "Зняття, чистка, покриття звичайним прозорим лаком за бажанням.": "Removal, cleaning and optional clear polish.",
- "Нарощування": "Nail extensions",
- "Ціна залежить від довжини.": "Price depends on length.",
- "Френч / складні дизайни": "French / complex designs",
  "Доплата до манікюру: від класичного френчу до авторських малюнків.": "Manicure add-on: from a classic French to custom art.",
+ "Нарощування": "Nail extensions",
+ "Зняття, чистка, зміцнення та покриття вже входять разом із нарощуванням. Ціна залежить від довжини.": "Removal, cleaning, strengthening and polish are included with the extensions. Price depends on length.",
+ "Френч / дизайн на руки": "French / design for hands",
+ "Френч / дизайн на ноги": "French / design for feet",
+ "Доплата до педикюру: від класичного френчу до авторських малюнків.": "Pedicure add-on: from a classic French to custom art.",
  "Повноцінний педикюр": "Full pedicure",
- "Пальчики, покриття, стопи.": "Toes, polish, feet.",
+ "Зняття, чистка пальчиків і стоп, покриття.": "Removal, cleaning of toes and feet, and polish.",
  "Гігієнічний педикюр + стопи": "Hygienic pedicure + feet",
- "Гігієнічна чистка та догляд за пальчиками і стопами.": "Hygienic cleaning and care for toes and feet.",
+ "Зняття, чистка пальчиків і стоп, покриття звичайним прозорим лаком за бажанням.": "Removal, cleaning of toes and feet, and optional clear polish.",
  "Чистка пальчиків": "Toe cleaning",
- "Швидкий догляд за пальчиками.": "Quick toe care.",
- "Скрабування / пілінг / маска": "Scrub / peeling / mask",
- "Доплата до педикюру.": "Pedicure add-on.",
+ "Зняття, чистка пальчиків, покриття звичайним прозорим лаком за бажанням.": "Removal, toe cleaning and optional clear polish.",
+ "Двоє майстрів працюють одночасно: зняття, чистка, зміцнення й покриття на руках і ногах за 1,5 години. Френч чи дизайн додаються окремо, нарощування рахується окремо.": "Two masters work at the same time: removal, cleaning, strengthening and polish for hands and feet in 1.5 hours. French or designs are added separately; extensions are priced separately.",
  "МАЙСТРИ": "MASTERS",
  "Троє,": "Three people",
  "кому ви довірите": "you can trust",
@@ -1216,22 +1220,22 @@ if(/Telegram|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(u)||(ios&&!/Safari
   var inApp = root.classList.contains('in-app');
   function goInApp() { inApp = true; root.classList.add('in-app'); head.classList.remove('is-stuck'); }
   function stick() { if (!inApp) head.classList.toggle('is-stuck', window.scrollY > 8); }
-  // Страховка для вбудованих браузерів, які не впізнані за назвою: якщо після зупинки скролу
-  // шапка стоїть не біля верху екрана, липкість вимикаємо.
-  var settle;
-  function verify() {
-    clearTimeout(settle);
-    settle = setTimeout(function () {
-      if (inApp) return;
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      if (window.scrollY < 150 || window.scrollY > max - 80) return;
-      var t = head.getBoundingClientRect().top;
-      if (t > 8 || t < -8) goInApp();
-    }, 250);
-  }
-  if (window.Telegram || window.TelegramWebviewProxy) goInApp();
-  window.addEventListener('scroll', function () { stick(); verify(); }, { passive: true });
+  if ((window.Telegram || window.TelegramWebviewProxy) && !/[?&]hdr=sticky/.test(location.search)) goInApp();
+  window.addEventListener('scroll', stick, { passive: true });
   stick();
+
+  // ?debug у адресі: маленька панель з даними браузера (для перевірки шапки на телефоні)
+  if (/[?&]debug\b/.test(location.search)) {
+    var dbg = document.createElement('pre');
+    dbg.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:9999;margin:0;padding:6px 8px;max-width:92vw;white-space:pre-wrap;word-break:break-all;font:11px/1.35 monospace;background:rgba(0,0,0,.78);color:#fff;border-radius:8px;pointer-events:none';
+    document.body.appendChild(dbg);
+    var showDbg = function () {
+      var r = head.getBoundingClientRect(), vv = window.visualViewport;
+      dbg.textContent = 'in-app: ' + root.classList.contains('in-app') + ' | head.top: ' + Math.round(r.top) + ' | scrollY: ' + Math.round(window.scrollY) +
+        ' | innerH: ' + window.innerHeight + (vv ? ' | vv.top: ' + Math.round(vv.offsetTop) + ' vv.h: ' + Math.round(vv.height) : '') + '\n' + navigator.userAgent;
+    };
+    window.addEventListener('scroll', showDbg, { passive: true }); window.addEventListener('resize', showDbg); showDbg();
+  }
 
   /* =====================================================
      МЕНЮ-БУРГЕР (мобільна й планшет)
