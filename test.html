@@ -1263,16 +1263,19 @@ if(q?q[1]==='scroll':(app&&!ig))h.classList.add('in-app');})();
     document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest('[data-booking]')) loadFrame(); }, { passive: true, capture: true });
   });
 
+  // тестові перемикачі в адресі (на звичайних відвідувачів не діють): ?lock=0 — не блокувати прокрутку сторінки, ?top=1 — перед відкриттям вікна прокрутити нагору
+  var savedY = 0;
   function openBooking() {
     loadFrame();
-    document.documentElement.classList.add('panel-lock');
+    if (!/[?&]lock=0\b/.test(location.search)) document.documentElement.classList.add('panel-lock');
+    if (/[?&]top=1\b/.test(location.search)) { savedY = window.scrollY; window.scrollTo(0, 0); }
     if (typeof panel.showModal === 'function') {
       if (!panel.open) panel.showModal();
     } else {
       panel.setAttribute('open', '');
     }
   }
-  panel.addEventListener('close', function () { document.documentElement.classList.remove('panel-lock'); });
+  panel.addEventListener('close', function () { document.documentElement.classList.remove('panel-lock'); if (savedY) { window.scrollTo(0, savedY); savedY = 0; } });
   window.openBooking = openBooking; // для зручності підключення віджета
 
   document.addEventListener('click', function (e) {
