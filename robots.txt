@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /test.html
+Disallow: /test-booking.html
+Disallow: /index2.html
+
+Sitemap: https://www.leleka-nails.com/sitemap.xml
