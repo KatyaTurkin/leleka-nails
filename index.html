@@ -501,6 +501,10 @@ body:has(dialog[open]){overflow:hidden}
   .lang--menu.is-open .lang-list{display:block}
 }
 
+/* рожевий на мобайлі: нижня гілочка в Hero + підсвітка картки по центру екрана */
+@media (max-width:900px){.lf.l-hero1.lf-hide{display:block;left:-44px;bottom:14px;width:250px;transform:rotate(-14deg);opacity:.5}}
+@media (hover:none){.svc.is-view:not(.is-on){background:var(--pink);border-color:rgba(227,185,187,.8)}}
+
 @media (min-width:901px) and (max-width:1279px){
 .lf-x{display:block}
 .lx1{top:3%;width:330px;right:-165px;left:auto;transform:rotate(195deg)}
@@ -1186,6 +1190,23 @@ if(q?q[1]==='scroll':(app&&!ig))h.classList.add('in-app');})();
      ===================================================== */
   var cards = $$('.svc');
   var selected = {}; // id -> true
+
+  // тач-екрани: підсвічуємо картку, яка зараз на середині екрана (замість ховеру)
+  if (window.matchMedia && window.matchMedia('(hover:none)').matches) {
+    var viewTick = false;
+    var markView = function () {
+      viewTick = false;
+      var mid = window.innerHeight * 0.5;
+      cards.forEach(function (c) {
+        var r = c.getBoundingClientRect();
+        c.classList.toggle('is-view', r.top <= mid && r.bottom >= mid);
+      });
+    };
+    var onViewScroll = function () { if (!viewTick) { viewTick = true; requestAnimationFrame(markView); } };
+    window.addEventListener('scroll', onViewScroll, { passive: true });
+    window.addEventListener('resize', onViewScroll);
+    markView();
+  }
 
   function chosenNames() {
     return cards.filter(function (c) { return selected[c.dataset.id]; })
